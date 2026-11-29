@@ -3241,12 +3241,12 @@ html[data-theme="dark"] .modal-discover-link:hover {
     font-size: clamp(0.55rem, 2.6vw, 0.6875rem);
   }
 
-  /* Centre the main modal title on mobile with unified heading style */
+  /* Left-align the main modal title on mobile with unified heading style */
   .modal-title,
   .work-detail-modal-backdrop.has-featured-story .modal-title {
     font-size: 1.15rem;
     white-space: normal;
-    text-align: center;
+    text-align: left;
     text-transform: uppercase;
     letter-spacing: 0.025em;
   }
