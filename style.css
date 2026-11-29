@@ -2620,6 +2620,7 @@ html[data-theme="dark"] .work-slider-tab.is-active .tab-label {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--primary-gold);
+  white-space: nowrap;
 }
 
 .modal-title {
@@ -3227,10 +3228,17 @@ html[data-theme="dark"] .modal-discover-link:hover {
     max-height: 92vh;
   }
 
-  /* Centre the badge + tag row */
+  /* Centre the badge + tag row and keep tag in single line */
   .modal-header-meta {
     justify-content: center;
     text-align: center;
+    gap: 0.5rem;
+  }
+
+  .modal-tag {
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+    font-size: clamp(0.55rem, 2.6vw, 0.6875rem);
   }
 
   /* Centre the main modal title on mobile with unified heading style */
