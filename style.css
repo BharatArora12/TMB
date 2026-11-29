@@ -2626,7 +2626,7 @@ html[data-theme="dark"] .work-slider-tab.is-active .tab-label {
 .modal-title {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 3vw, 2.1rem);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: none;
   letter-spacing: normal;
   color: var(--color-primary);
@@ -2638,7 +2638,7 @@ html[data-theme="dark"] .work-slider-tab.is-active .tab-label {
 
 .modal-tagline {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-primary);
   margin-bottom: 1.25rem;
 }
@@ -2754,7 +2754,7 @@ html[data-theme="dark"] .work-slider-tab.is-active .tab-label {
 .modal-sub-title {
   font-family: var(--font-serif);
   font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-primary);
   line-height: 1.25;
   margin: 0 0 0.35rem;
@@ -2762,7 +2762,7 @@ html[data-theme="dark"] .work-slider-tab.is-active .tab-label {
 
 .modal-sub-tagline {
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary-gold);
   margin: 0 0 1.25rem;
 }
@@ -3245,10 +3245,15 @@ html[data-theme="dark"] .modal-discover-link:hover {
   .modal-title,
   .work-detail-modal-backdrop.has-featured-story .modal-title {
     font-size: 1.15rem;
+    font-weight: 700;
     white-space: normal;
     text-align: left;
     text-transform: uppercase;
     letter-spacing: 0.025em;
+  }
+
+  .modal-tagline {
+    font-weight: 500;
   }
 
   /* Keep body paragraphs left-aligned for readability */
