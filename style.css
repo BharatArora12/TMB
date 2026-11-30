@@ -5616,6 +5616,25 @@ html[data-theme="dark"] .impact-stat-number {
   color: var(--color-text);
 }
 
+.impact-stat-sub {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+
+html[data-theme="dark"] .impact-stat-sub {
+  color: rgba(221, 235, 214, 0.65);
+}
+
+.impact-stat-number.impact-stat-text {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  white-space: nowrap;
+}
+
 /* --------------------------------------------------------------------------
    RESPONSIVE LAYOUT BREAKPOINTS
    -------------------------------------------------------------------------- */
@@ -5674,6 +5693,10 @@ html[data-theme="dark"] .impact-stat-number {
 
   .impact-stat-number {
     font-size: 3rem;
+  }
+
+  .impact-stat-number.impact-stat-text {
+    font-size: 1.55rem;
   }
 }
 
