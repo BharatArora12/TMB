@@ -3228,10 +3228,10 @@ html[data-theme="dark"] .modal-discover-link:hover {
     max-height: 92vh;
   }
 
-  /* Centre the badge + tag row and keep tag in single line */
+  /* Left-align the badge + tag row and keep tag in single line */
   .modal-header-meta {
-    justify-content: center;
-    text-align: center;
+    justify-content: flex-start;
+    text-align: left;
     gap: 0.5rem;
   }
 
