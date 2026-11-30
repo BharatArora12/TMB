@@ -695,7 +695,42 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       index: '03',
       tag: 'Workshops',
-      title: 'Workshops'
+      title: 'Workshops',
+      tagline: 'Beyond Classrooms. Inspiring Minds. Creating Impact.',
+      overview: [
+        'From schools and educational institutions to online and offline platforms, we conduct interactive workshops that make learning meaningful, practical, and engaging. Our sessions explore diverse themes, including yoga and wellness, effective study techniques and how to score good marks, the science behind spirituality, and personal growth.',
+        'Through these workshops, we aim to inspire curiosity, build awareness, and encourage meaningful learning.'
+      ],
+      galleryTitle: 'Photographs from our workshops',
+      galleryImages: [
+        {
+          src: 'assets/images/course-kids-learning.jpg',
+          alt: 'School session workshop with young students',
+          caption: 'School sessions'
+        },
+        {
+          src: 'assets/images/gallery-outdoor-retreat.jpg',
+          alt: 'Yoga and wellness workshop in a natural environment',
+          caption: 'Yoga & wellness sessions'
+        },
+        {
+          src: 'assets/images/community-workshop.jpg',
+          alt: 'Interactive workshop group activities and discussions',
+          caption: 'Interactive activities'
+        }
+      ],
+      closingSection: {
+        title: 'Want to Host a Workshop?',
+        body: 'Interested in conducting a workshop at your school, institution, or organisation? We would love to collaborate. We offer both online and offline workshops tailored to your audience.',
+        cta: {
+          text: 'Contact Us to Host a Workshop',
+          href: '#contact'
+        }
+      },
+      ctaButton: {
+        text: 'Contact Us to Host a Workshop',
+        href: '#contact'
+      }
     },
     {
       index: '04',
@@ -840,7 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="modal-discover-line">On Towards my Bharat <a href="https://linktr.ee/TowardsMyBharat_TMB" target="_blank" rel="noopener noreferrer" class="modal-discover-link">visit our social media platform</a>.</p>
           </section>
         ` : `
-          ${data.overview ? `<p class="modal-overview">${data.overview}</p>` : ''}
+          ${data.overview ? (Array.isArray(data.overview) ? data.overview.map(p => `<p class="modal-overview" style="margin-bottom: 0.85rem;">${p}</p>`).join('') : `<p class="modal-overview">${data.overview}</p>`) : ''}
           ${data.descriptionSections && data.descriptionSections.length ? `
             <div class="modal-course-copy">
               ${data.descriptionSections.map(section => `
@@ -871,6 +906,14 @@ document.addEventListener('DOMContentLoaded', () => {
               <section>
                 <h3>${data.closingSection.title}</h3>
                 <p>${data.closingSection.body}</p>
+                ${data.closingSection.cta ? `
+                  <div style="margin-top: 1.1rem;">
+                    <a href="${data.closingSection.cta.href}" class="btn btn-primary work-modal-cta-btn" style="display: inline-flex;">
+                      <span>${data.closingSection.cta.text}</span>
+                      <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                  </div>
+                ` : ''}
               </section>
             </div>
           ` : ''}
@@ -953,9 +996,9 @@ document.addEventListener('DOMContentLoaded', () => {
             </section>
           ` : ''}
           <div class="modal-actions">
-            ${(data.overview || data.descriptionSections || data.card5Content || (data.sectionLinks && data.sectionLinks.length)) ? `
-              <a href="#voices" class="btn btn-primary work-modal-cta-btn">
-                <span>Participate &amp; Join</span>
+            ${(data.ctaButton || data.overview || data.descriptionSections || data.card5Content || (data.sectionLinks && data.sectionLinks.length)) ? `
+              <a href="${(data.ctaButton && data.ctaButton.href) || '#voices'}" class="btn btn-primary work-modal-cta-btn">
+                <span>${(data.ctaButton && data.ctaButton.text) || 'Participate &amp; Join'}</span>
                 <span class="material-symbols-outlined">arrow_forward</span>
               </a>
             ` : ''}
