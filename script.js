@@ -935,7 +935,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="modal-featured-title" id="modalFeaturedTitle">Stories worth discovering</h3>
             <div class="modal-featured-grid">
               ${data.featuredVideos.map((video, videoIndex) => `
-                <figure class="modal-featured-item">
+                <figure class="modal-featured-item${video.title === 'Untold History' ? ' modal-reel-untold-history' : ''}">
                   <button type="button" class="modal-featured-play" data-reel-index="${videoIndex}"
                     data-reel-title="${video.title}" data-reel-url="${video.url}" aria-label="Play ${video.title}">
                     <img src="${video.cover}" alt="" loading="lazy">

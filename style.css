@@ -3223,8 +3223,9 @@ html[data-theme="dark"] .modal-discover-link:hover {
 }
 
 @media (max-width: 767px) {
-  /* Comment out / hide featured videos section on mobile view for now */
-  .modal-featured {
+  /* Hide only the Untold History reel on mobile view */
+  .modal-reel-untold-history,
+  .modal-featured-item:has([data-reel-title="Untold History"]) {
     display: none !important;
   }
 }
