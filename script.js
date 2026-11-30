@@ -721,11 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       closingSection: {
         title: 'Want to Host a Workshop?',
-        body: 'Interested in conducting a workshop at your school, institution, or organisation? We would love to collaborate. We offer both online and offline workshops tailored to your audience.',
-        cta: {
-          text: 'Contact Us to Host a Workshop',
-          href: '#contact'
-        }
+        body: 'Interested in conducting a workshop at your school, institution, or organisation? We would love to collaborate. We offer both online and offline workshops tailored to your audience.'
       },
       ctaButton: {
         text: 'Contact Us to Host a Workshop',
