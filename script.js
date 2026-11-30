@@ -735,7 +735,42 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       index: '04',
       tag: 'NGO Partnerships',
-      title: 'NGO Partnerships'
+      title: 'NGO Partnerships',
+      tagline: 'Together, For a Better Bharat.',
+      overview: [
+        'Towards My Bharat aims to ignite the fire of patriotism and work towards creating an Army of Proud Bharatiyas. For over three years, we have been working selflessly with NGOs like All World Gayatri Pariwar, conducting free seminars, webinars, Bal Sanskar Shalas, youth camps, and offline sessions.',
+        "From young children and teenagers to youth and adults, our efforts are focused on bringing meaningful change in people's lives. We have witnessed children grow in confidence, develop better personalities, and connect more deeply with their values. We have also been part of initiatives such as women empowerment programmes. We do this work without expecting anything in return, simply because we want to see India shine brighter."
+      ],
+      galleryTitle: 'Photographs from our NGO initiatives',
+      galleryImages: [
+        {
+          src: 'assets/images/course-kids-learning.jpg',
+          alt: 'Bal Sanskar Shala sessions teaching values and character to children',
+          caption: 'Bal Sanskar Shala sessions'
+        },
+        {
+          src: 'assets/images/youth-nation-building.jpg',
+          alt: 'Youth camps, seminars and webinars building leadership',
+          caption: 'Youth camps & seminars'
+        },
+        {
+          src: 'assets/images/course-adults-dharma.jpg',
+          alt: 'Women empowerment and community learning programmes',
+          caption: 'Women empowerment initiatives'
+        }
+      ],
+      closingSection: {
+        title: 'Want to Collaborate With Us?',
+        body: 'If your NGO or organisation shares this vision and wishes to create a meaningful impact together, we would love to hear from you.',
+        cta: {
+          text: 'Partner With Us',
+          href: '#contact'
+        }
+      },
+      ctaButton: {
+        text: 'Partner With Us',
+        href: '#contact'
+      }
     },
     {
       index: '05',
