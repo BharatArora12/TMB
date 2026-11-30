@@ -775,7 +775,47 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       index: '05',
       tag: 'Global Voice',
-      title: 'Global Voice'
+      title: 'Global Voice',
+      tagline: "Indians in Europe: Taking Bharat's Voice to the World.",
+      overview: "Our founder, Nidhi Satija, represented India across European countries, particularly the Baltic nations, during the Russia–Ukraine war crisis through the Erasmus student exchange programme. Along with her team, she conducted yoga sessions and shared the richness of Indian culture with international communities. Through international cultural exchange, global youth representation, and collaborations with international universities, we aim to build bridges between nations, take India's ancient wisdom beyond borders, and make the Indian voice heard across the world.",
+      galleryTitle: 'Our Global Footprint',
+      galleryImages: [
+        {
+          src: 'assets/images/about-yagya-poster.jpg',
+          alt: 'Bharatiya Cultural Representation in Europe',
+          caption: 'Bharatiya Cultural Representation'
+        },
+        {
+          src: 'assets/images/IMG-20220616-WA0010 (1).jpg',
+          alt: 'International Cultural Exchange with Baltic communities',
+          caption: 'International Cultural Exchange'
+        },
+        {
+          src: 'assets/images/IMG-20220518-WA0006 (1).jpg',
+          alt: 'Global Youth Representation through Erasmus exchange',
+          caption: 'Global Youth Representation'
+        },
+        {
+          src: 'assets/images/IMG-20220503-WA0101 (2).jpg',
+          alt: 'International University Collaborations across Europe',
+          caption: 'International University Collaborations'
+        },
+        {
+          src: 'assets/images/gallery-outdoor-retreat.jpg',
+          alt: "Taking India's ancient wisdom and yoga worldwide",
+          caption: "Taking India's Wisdom Worldwide"
+        },
+        {
+          src: 'assets/images/DSC_0172.JPG',
+          alt: 'Global Indian Voice representing Bharat beyond borders',
+          caption: 'Global Indian Voice'
+        }
+      ],
+      closingMessage: 'Honouring Our Roots. Representing Bharat Beyond Borders.',
+      ctaButton: {
+        text: 'Partner With Us',
+        href: '#contact'
+      }
     }
   ];
 
