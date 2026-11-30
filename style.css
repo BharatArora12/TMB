@@ -3222,6 +3222,13 @@ html[data-theme="dark"] .modal-discover-link:hover {
   }
 }
 
+@media (max-width: 767px) {
+  /* Comment out / hide featured videos section on mobile view for now */
+  .modal-featured {
+    display: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .work-detail-modal-container {
     padding: 1.5rem;
