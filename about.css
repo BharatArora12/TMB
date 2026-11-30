@@ -139,32 +139,42 @@
 .about-video-hero-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 48px;
+  align-self: flex-start;
+  gap: 0.38rem;
   margin-top: 0.25rem;
-  padding: 0.8rem 1.35rem;
-  border: 1px solid rgba(200, 223, 138, 0.7);
-  border-radius: 9999px;
-  background: #07552c;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-decoration: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(247, 244, 239, 0.05);
+  border: 1px solid rgba(247, 244, 239, 0.2);
+  color: #F7F4EF;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .about-video-hero-link:hover {
-  transform: translateY(-2px);
-  background: #064522;
+  transform: translateY(-1px);
+  border-color: rgba(0, 0, 0, 0.6);
+  background-color: rgb(110, 153, 84);
+  color: #F7F4EF;
 }
 
 .about-video-hero-link:focus-visible {
-  outline: 3px solid #c8df8a;
-  outline-offset: 4px;
+  outline: 2px solid #F7F4EF;
+  outline-offset: 3px;
+}
+
+.about-video-hero-link .material-symbols-outlined {
+  color: #F7F4EF;
+  font-size: 0.85rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1113,6 +1123,43 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .main-about-herosection>.about-hero-artwork-img {
     object-position: 58% center;
+  }
+
+  .about-video-hero-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    gap: 0.35rem !important;
+    padding: 0.4rem 0.8rem !important;
+    border-radius: 999px !important;
+    background: rgba(247, 244, 239, 0.06) !important;
+    border: 1px solid rgba(247, 244, 239, 0.22) !important;
+    box-shadow: none !important;
+    color: #F7F4EF !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .about-video-hero-link .material-symbols-outlined {
+    color: #A7C957 !important;
+    font-size: 0.85rem !important;
+  }
+
+  .about-video-hero-link:hover,
+  .about-video-hero-link:active {
+    transform: translateY(-1px) !important;
+    border-color: rgba(0, 0, 0, 0.6) !important;
+    background-color: rgb(110, 153, 84) !important;
+    color: #F7F4EF !important;
   }
 
 }
