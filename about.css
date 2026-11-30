@@ -1412,17 +1412,17 @@ html[data-theme="dark"] .btn-outline-light:hover {
     justify-content: center !important;
     align-self: center !important;
     margin-inline: auto !important;
-    gap: 0.35rem !important;
-    padding: 0.4rem 0.8rem !important;
+    gap: 0.25rem !important;
+    padding: 0.26rem 0.6rem !important;
     border-radius: 999px !important;
     background: rgba(247, 244, 239, 0.06) !important;
     border: 1px solid rgba(247, 244, 239, 0.22) !important;
     box-shadow: none !important;
     color: #F7F4EF !important;
     font-family: 'Inter', sans-serif !important;
-    font-size: 0.65rem !important;
+    font-size: 0.54rem !important;
     font-weight: 600 !important;
-    letter-spacing: 0.06em !important;
+    letter-spacing: 0.05em !important;
     text-transform: uppercase !important;
     text-decoration: none !important;
     white-space: nowrap !important;
@@ -1433,7 +1433,7 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .blog-page-hero-cta-link .material-symbols-outlined {
     color: #A7C957 !important;
-    font-size: 0.85rem !important;
+    font-size: 0.7rem !important;
   }
 
   .blog-page-hero-cta-link:hover,
