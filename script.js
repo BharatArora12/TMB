@@ -757,6 +757,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       closingSection: {
         title: 'Want to Collaborate With Us?',
+        body: 'If your NGO or organisation shares this vision and wishes to create a meaningful impact together, we would love to hear from you.',
+        cta: {
+          text: 'Partner With Us',
+          href: '#contact'
+        }
         body: 'If your NGO or organisation shares this vision and wishes to create a meaningful impact together, we would love to hear from you.'
       },
       ctaButton: {
