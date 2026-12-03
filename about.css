@@ -867,6 +867,180 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   transition: color 0.3s ease;
 }
 
+/* ==========================================================================
+   ABOUT TEAM SHOWCASE (Card 03 — Editorial 2-Member Arch Gallery)
+   ========================================================================== */
+.team-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  max-width: 840px;
+}
+
+.team-member-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem 1.55rem;
+  border-radius: 20px;
+  background: var(--story-mini-surface, rgba(255, 255, 255, 0.64));
+  border: 1px solid var(--story-border, #D5E2D0);
+  box-shadow: 0 8px 24px rgba(46, 93, 58, 0.06);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+.team-member-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 18%, rgba(167, 201, 87, 0.14) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.team-member-card:hover {
+  transform: translateY(-4px);
+  background: var(--story-mini-hover, #E3EDE0);
+  border-color: var(--story-accent, #2E5D3A);
+  box-shadow: 0 16px 34px rgba(46, 93, 58, 0.13);
+}
+
+.team-card-ornament {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 48px;
+  height: 48px;
+  color: var(--story-accent, #2E5D3A);
+  opacity: 0.22;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-member-card:hover .team-card-ornament {
+  opacity: 0.42;
+  transform: rotate(6deg) scale(1.06);
+}
+
+.team-photo-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.15rem;
+  padding-top: 0.25rem;
+}
+
+.team-member-index {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--story-pill, #DCE9D7);
+  border: 1px solid var(--story-border, #D5E2D0);
+  color: var(--story-accent, #2E5D3A);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.team-photo-arch {
+  position: relative;
+  width: clamp(158px, 15vw, 194px);
+  aspect-ratio: 4 / 4.6;
+  padding: 5px;
+  border-radius: 140px 140px 18px 18px;
+  background: linear-gradient(155deg, rgba(167, 201, 87, 0.55) 0%, rgba(46, 93, 58, 0.26) 100%);
+  box-shadow: 0 12px 26px rgba(46, 93, 58, 0.14);
+}
+
+.team-photo-arch::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 146px 146px 22px 22px;
+  border: 1px dashed rgba(46, 93, 58, 0.34);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.team-member-card:hover .team-photo-arch::after {
+  transform: scale(1.025);
+  border-color: var(--story-accent, #2E5D3A);
+}
+
+.team-photo-arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 134px 134px 13px 13px;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-member-card:hover .team-photo-arch img {
+  transform: scale(1.045);
+}
+
+.team-member-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.team-member-role {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  margin-bottom: 0.28rem;
+}
+
+.team-member-name {
+  font-family: var(--font-serif);
+  font-size: 1.52rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--story-heading, #2E5D3A);
+  margin: 0;
+}
+
+.team-member-divider {
+  width: 64px;
+  height: 2px;
+  margin: 0.65rem auto 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--story-accent, #2E5D3A), transparent);
+  opacity: 0.5;
+}
+
+.team-member-bio {
+  font-family: var(--font-sans);
+  font-size: 0.89rem;
+  line-height: 1.7;
+  color: var(--story-body, #526B55);
+  font-weight: 500;
+  text-align: left;
+  margin: 0;
+}
+
 /* Call to action & button styles */
 .about-cta-title {
   font-family: var(--font-serif);
@@ -981,6 +1155,10 @@ html[data-theme="dark"] .btn-outline-light:hover {
   .pillars-mini-grid {
     grid-template-columns: 1fr;
   }
+
+  .team-showcase-grid {
+    gap: 1.15rem;
+  }
 }
 
 @media (max-width: 991px) {
@@ -1064,6 +1242,20 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .metric-big-num {
     font-size: 2.8rem;
+  }
+
+  .team-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .team-member-card {
+    padding: 1.4rem 1.2rem 1.35rem;
+  }
+
+  .team-photo-arch {
+    width: clamp(160px, 50vw, 210px);
   }
 }
 
