@@ -868,177 +868,248 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 /* ==========================================================================
-   ABOUT TEAM SHOWCASE (Card 03 — Editorial 2-Member Arch Gallery)
+   ABOUT TEAM SHOWCASE (Card 03 — Staggered Architectural Dossiers)
    ========================================================================== */
-.team-showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1.75rem;
-  max-width: 840px;
-}
-
-.team-member-card {
-  position: relative;
-  overflow: hidden;
+.team-editorial-duo {
   display: flex;
   flex-direction: column;
-  padding: 1.6rem 1.5rem 1.55rem;
-  border-radius: 20px;
-  background: var(--story-mini-surface, rgba(255, 255, 255, 0.64));
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  max-width: 850px;
+}
+
+.team-dossier-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.55rem 1.75rem;
+  border-radius: 22px;
+  background: var(--story-mini-surface, rgba(255, 255, 255, 0.66));
   border: 1px solid var(--story-border, #D5E2D0);
-  box-shadow: 0 8px 24px rgba(46, 93, 58, 0.06);
+  box-shadow: 0 10px 28px rgba(46, 93, 58, 0.07);
+  overflow: hidden;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.3s ease,
     border-color 0.3s ease,
     box-shadow 0.4s ease;
 }
 
-.team-member-card::before {
+.team-dossier-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 18%, rgba(167, 201, 87, 0.14) 0%, transparent 62%);
+  background: radial-gradient(circle at 14% 25%, rgba(167, 201, 87, 0.16) 0%, transparent 55%);
   pointer-events: none;
 }
 
-.team-member-card:hover {
-  transform: translateY(-4px);
+.team-dossier-card--reversed {
+  grid-template-columns: minmax(0, 1fr) 215px;
+}
+
+.team-dossier-card--reversed::before {
+  background: radial-gradient(circle at 86% 25%, rgba(167, 201, 87, 0.16) 0%, transparent 55%);
+}
+
+.team-dossier-card--reversed .team-frame-sculpt {
+  order: 2;
+}
+
+.team-dossier-card--reversed .team-dossier-content {
+  order: 1;
+}
+
+.team-dossier-card:hover {
+  transform: translateY(-3px);
   background: var(--story-mini-hover, #E3EDE0);
   border-color: var(--story-accent, #2E5D3A);
-  box-shadow: 0 16px 34px rgba(46, 93, 58, 0.13);
+  box-shadow: 0 18px 38px rgba(46, 93, 58, 0.13);
 }
 
-.team-card-ornament {
+.team-dossier-watermark {
   position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  width: 48px;
-  height: 48px;
-  color: var(--story-accent, #2E5D3A);
-  opacity: 0.22;
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-member-card:hover .team-card-ornament {
-  opacity: 0.42;
-  transform: rotate(6deg) scale(1.06);
-}
-
-.team-photo-stage {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 1.15rem;
-  padding-top: 0.25rem;
-}
-
-.team-member-index {
-  position: absolute;
-  top: 0.15rem;
-  left: 0.15rem;
-  z-index: 3;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--story-pill, #DCE9D7);
-  border: 1px solid var(--story-border, #D5E2D0);
-  color: var(--story-accent, #2E5D3A);
+  top: 0.4rem;
+  right: 1.15rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1rem;
+  font-size: 4.1rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.team-photo-arch {
-  position: relative;
-  width: clamp(158px, 15vw, 194px);
-  aspect-ratio: 4 / 4.6;
-  padding: 5px;
-  border-radius: 140px 140px 18px 18px;
-  background: linear-gradient(155deg, rgba(167, 201, 87, 0.55) 0%, rgba(46, 93, 58, 0.26) 100%);
-  box-shadow: 0 12px 26px rgba(46, 93, 58, 0.14);
-}
-
-.team-photo-arch::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 146px 146px 22px 22px;
-  border: 1px dashed rgba(46, 93, 58, 0.34);
+  line-height: 1;
+  color: var(--story-accent, #2E5D3A);
+  opacity: 0.08;
   pointer-events: none;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  user-select: none;
+  transition: opacity 0.35s ease, transform 0.4s ease;
 }
 
-.team-member-card:hover .team-photo-arch::after {
-  transform: scale(1.025);
-  border-color: var(--story-accent, #2E5D3A);
+.team-dossier-card--reversed .team-dossier-watermark {
+  right: auto;
+  left: 1.15rem;
 }
 
-.team-photo-arch img {
+.team-dossier-card:hover .team-dossier-watermark {
+  opacity: 0.15;
+  transform: translateY(-2px);
+}
+
+.team-frame-sculpt {
+  position: relative;
+  padding: 6px;
+}
+
+.team-frame-backplate {
+  position: absolute;
+  inset: 6px;
+  border-radius: 34px 8px 34px 8px;
+  background: linear-gradient(145deg, rgba(167, 201, 87, 0.42), rgba(46, 93, 58, 0.18));
+  border: 1px solid rgba(46, 93, 58, 0.28);
+  transform: rotate(-3.5deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.team-dossier-card--reversed .team-frame-backplate {
+  border-radius: 8px 34px 8px 34px;
+  transform: rotate(3.5deg);
+}
+
+.team-dossier-card:hover .team-frame-backplate {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.team-frame-photo {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 32px 6px 32px 6px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 28px rgba(46, 93, 58, 0.16);
+}
+
+.team-dossier-card--reversed .team-frame-photo {
+  border-radius: 6px 32px 6px 32px;
+}
+
+.team-frame-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  border-radius: 134px 134px 13px 13px;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.team-member-card:hover .team-photo-arch img {
-  transform: scale(1.045);
+.team-dossier-card:hover .team-frame-photo img {
+  transform: scale(1.05);
 }
 
-.team-member-body {
+.team-frame-tag {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 3;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(23, 47, 30, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(167, 201, 87, 0.42);
+  color: #F6FAF4;
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.team-dossier-content {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+}
+
+.team-role-pill {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-}
-
-.team-member-role {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  gap: 0.42rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  background: var(--story-pill, #DCE9D7);
+  border: 1px solid var(--story-border, #D5E2D0);
   color: var(--story-accent, #2E5D3A);
-  margin-bottom: 0.28rem;
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
 }
 
-.team-member-name {
+.team-role-pill .material-symbols-outlined {
+  font-size: 0.92rem;
+}
+
+.team-dossier-name {
   font-family: var(--font-serif);
-  font-size: 1.52rem;
+  font-size: clamp(1.65rem, 2.3vw, 2.05rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--story-heading, #2E5D3A);
   margin: 0;
 }
 
-.team-member-divider {
-  width: 64px;
-  height: 2px;
-  margin: 0.65rem auto 0.85rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--story-accent, #2E5D3A), transparent);
-  opacity: 0.5;
+.team-dossier-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0.75rem;
 }
 
-.team-member-bio {
+.team-dossier-rule span {
+  width: 52px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--story-accent, #2E5D3A), rgba(167, 201, 87, 0.8));
+}
+
+.team-dossier-rule i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--story-accent, #2E5D3A);
+  opacity: 0.65;
+}
+
+.team-dossier-bio {
   font-family: var(--font-sans);
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   line-height: 1.7;
   color: var(--story-body, #526B55);
   font-weight: 500;
-  text-align: left;
-  margin: 0;
+  margin: 0 0 0.95rem;
+}
+
+.team-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.team-skill-tags span {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid var(--story-border, #D5E2D0);
+  color: var(--story-heading, #2E5D3A);
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 /* Call to action & button styles */
@@ -1156,8 +1227,14 @@ html[data-theme="dark"] .btn-outline-light:hover {
     grid-template-columns: 1fr;
   }
 
-  .team-showcase-grid {
-    gap: 1.15rem;
+  .team-dossier-card {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.35rem 1.45rem;
+  }
+
+  .team-dossier-card--reversed {
+    grid-template-columns: minmax(0, 1fr) 185px;
   }
 }
 
@@ -1244,18 +1321,35 @@ html[data-theme="dark"] .btn-outline-light:hover {
     font-size: 2.8rem;
   }
 
-  .team-showcase-grid {
-    grid-template-columns: 1fr;
+  .team-editorial-duo {
     gap: 1.25rem;
     margin-bottom: 1.5rem;
   }
 
-  .team-member-card {
-    padding: 1.4rem 1.2rem 1.35rem;
+  .team-dossier-card,
+  .team-dossier-card--reversed {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 1.35rem 1.2rem 1.3rem;
   }
 
-  .team-photo-arch {
-    width: clamp(160px, 50vw, 210px);
+  .team-dossier-card--reversed .team-frame-sculpt,
+  .team-dossier-card--reversed .team-dossier-content {
+    order: initial;
+  }
+
+  .team-dossier-card--reversed .team-dossier-watermark {
+    left: auto;
+    right: 1rem;
+  }
+
+  .team-frame-sculpt {
+    width: clamp(170px, 54vw, 225px);
+    margin: 0 auto;
+  }
+
+  .team-dossier-watermark {
+    font-size: 3.1rem;
   }
 }
 
