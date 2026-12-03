@@ -733,6 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tag: 'NGO Partnerships',
       title: 'NGO Partnerships',
       tagline: 'Together, For a Better Bharat.',
+      galleryBeforeOverview: true,
       overview: [
         'Towards My Bharat aims to ignite the fire of patriotism and work towards creating an Army of Proud Bharatiyas. For over three years, we have been working selflessly with NGOs like All World Gayatri Pariwar, conducting free seminars, webinars, Bal Sanskar Shalas, youth camps, and offline sessions.',
         "From young children and teenagers to youth and adults, our efforts are focused on bringing meaningful change in people's lives. We have witnessed children grow in confidence, develop better personalities, and connect more deeply with their values. We have also been part of initiatives such as women empowerment programmes. We do this work without expecting anything in return, simply because we want to see India shine brighter."
@@ -906,6 +907,25 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       ` : '';
 
+      const overviewMarkup = data.overview
+        ? (Array.isArray(data.overview)
+          ? data.overview.map(p => `<p class="modal-overview" style="margin-bottom: 0.85rem;">${p}</p>`).join('')
+          : `<p class="modal-overview">${data.overview}</p>`)
+        : '';
+      const galleryMarkup = data.galleryImages && data.galleryImages.length ? `
+        <section class="modal-image-gallery${['02', '03', '04'].includes(data.index) ? ' modal-image-gallery-two-mobile' : ''}" aria-labelledby="modalGalleryTitle">
+          <h3 class="modal-pillars-heading" id="modalGalleryTitle">${data.galleryTitle || 'Images'}</h3>
+          <div class="modal-image-gallery-grid">
+            ${data.galleryImages.map(image => `
+              <figure class="modal-gallery-image">
+                <img src="${image.src}" alt="${image.alt}" loading="lazy">
+                <figcaption>${image.caption}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
       // Stop automated transitions while user reads initiative details
       stopAutoplay();
       workDetailModal.classList.toggle('has-featured-story', Boolean(data.featuredVideos));
@@ -942,7 +962,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="modal-discover-line">On Towards my Bharat <a href="https://linktr.ee/TowardsMyBharat_TMB" target="_blank" rel="noopener noreferrer" class="modal-discover-link">visit our social media platform</a>.</p>
           </section>
         ` : `
-          ${data.overview ? (Array.isArray(data.overview) ? data.overview.map(p => `<p class="modal-overview" style="margin-bottom: 0.85rem;">${p}</p>`).join('') : `<p class="modal-overview">${data.overview}</p>`) : ''}
+          ${data.galleryBeforeOverview ? galleryMarkup : ''}
+          ${overviewMarkup}
           ${data.descriptionSections && data.descriptionSections.length ? `
             <div class="modal-course-copy">
               ${data.descriptionSections.map(section => `
@@ -954,19 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           ` : ''}
           ${data.metaBeforeGallery ? metaStripMarkup : ''}
-          ${data.galleryImages && data.galleryImages.length ? `
-            <section class="modal-image-gallery" aria-labelledby="modalGalleryTitle">
-              <h3 class="modal-pillars-heading" id="modalGalleryTitle">${data.galleryTitle || 'Images'}</h3>
-              <div class="modal-image-gallery-grid">
-                ${data.galleryImages.map(image => `
-                  <figure class="modal-gallery-image">
-                    <img src="${image.src}" alt="${image.alt}" loading="lazy">
-                    <figcaption>${image.caption}</figcaption>
-                  </figure>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
+          ${data.galleryBeforeOverview ? '' : galleryMarkup}
           ${data.closingMessage ? `<p class="modal-ending-note">${data.closingMessage}</p>` : ''}
           ${data.closingSection ? `
             <div class="modal-course-copy modal-course-closing">

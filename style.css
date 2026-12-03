@@ -2937,6 +2937,26 @@ html[data-theme="dark"] .modal-discover-link:hover {
   .modal-image-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .modal-image-gallery-two-mobile .modal-image-gallery-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 0.8rem) / 2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .modal-image-gallery-two-mobile .modal-image-gallery-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-image-gallery-two-mobile .modal-gallery-image {
+    scroll-snap-align: start;
+  }
 }
 
 .modal-pillar-item {
