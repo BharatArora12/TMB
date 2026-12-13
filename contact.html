@@ -56,8 +56,8 @@
           <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
         </button>
 
-        <a href="https://whatsapp.com/channel/0029Vb9bMMyDTkKBztQtTL2A" target="_blank"
-          rel="noopener noreferrer" class="nav-cta-btn">
+        <a href="https://whatsapp.com/channel/0029Vb9bMMyDTkKBztQtTL2A" target="_blank" rel="noopener noreferrer"
+          class="nav-cta-btn">
           Join Us
         </a>
 
@@ -77,8 +77,8 @@
         <li><a class="mobile-nav-link" href="blog.html">Blogs</a></li>
         <li><a class="mobile-nav-link" href="contact.html">Contact</a></li>
         <li>
-          <a href="https://whatsapp.com/channel/0029Vb9bMMyDTkKBztQtTL2A" target="_blank"
-            rel="noopener noreferrer" class="mobile-cta">
+          <a href="https://whatsapp.com/channel/0029Vb9bMMyDTkKBztQtTL2A" target="_blank" rel="noopener noreferrer"
+            class="mobile-cta">
             Join Us
           </a>
         </li>
@@ -111,16 +111,16 @@
         <div class="contact-direct-info">
           <div class="footer-email-row contact-email-badge">
             <span class="material-symbols-outlined contact-badge-icon" aria-hidden="true">mail</span>
-            <a href="mailto:info@towardsmybharat.in" class="footer-email-link">info@towardsmybharat.in</a>
-            <button type="button" class="footer-copy-btn" data-copy="info@towardsmybharat.in" aria-label="Copy email"
+            <a href="mailto:info@towardsmybharat.com" class="footer-email-link">info@towardsmybharat.com</a>
+            <button type="button" class="footer-copy-btn" data-copy="info@towardsmybharat.com" aria-label="Copy email"
               title="Copy email">
               <span class="material-symbols-outlined">content_copy</span>
             </button>
           </div>
-          <div class="contact-udyam-tag">
+          <button type="button" class="contact-udyam-tag" id="contactUdyamBtn" aria-label="Open Udyam verified certification" aria-haspopup="dialog">
             <span class="material-symbols-outlined" aria-hidden="true">verified</span>
             <span>Udyam Verified Civilizational Initiative</span>
-          </div>
+          </button>
         </div>
       </section>
 
@@ -219,7 +219,7 @@
             <img class="footer-brand-img" alt="Towards My Bharat Logo" src="photos/TMB Logo.png">
             <span class="footer-brand-name">Towards My Bharat</span>
           </a>
-           <p class="footer-brand-tagline">
+          <p class="footer-brand-tagline">
             Honouring our roots, awakening youth, <br>and shaping our future.
           </p>
           <div class="footer-social-row" aria-label="Social media channels">
@@ -277,21 +277,21 @@
         <div class="footer-col-contact">
           <span class="footer-heading">GET IN TOUCH</span>
           <div class="footer-email-row">
-            <a href="mailto:info@towardsmybharat.in" class="footer-email-link">info@towardsmybharat.in</a>
-            <button type="button" class="footer-copy-btn" data-copy="info@towardsmybharat.in" aria-label="Copy email"
+            <a href="mailto:info@towardsmybharat.com" class="footer-email-link">info@towardsmybharat.com</a>
+            <button type="button" class="footer-copy-btn" data-copy="info@towardsmybharat.com" aria-label="Copy email"
               title="Copy email">
               <span class="material-symbols-outlined">content_copy</span>
             </button>
           </div>
-          <img class="footer-heritage-img" src="assets/images/footer-heritage-panorama.png?v=1" alt="" aria-hidden="true"
-            width="1100" height="360" loading="lazy" decoding="async">
+          <img class="footer-heritage-img" src="assets/images/footer-heritage-panorama.png?v=1" alt=""
+            aria-hidden="true" width="1100" height="360" loading="lazy" decoding="async">
         </div>
       </div>
 
       <!-- Bottom Bar: Copyright & Made in India -->
       <div class="footer-meta-bar">
         <span>© 2026 Towards My Bharat. All rights reserved.</span>
-        <span>Made for India.</span>
+        <span>Made for Bharat.</span>
       </div>
 
       <!-- Giant Background Watermark -->
@@ -299,6 +299,22 @@
 
     </div>
   </footer>
+
+  <!-- Udyam Registration Certificate Modal -->
+  <div class="credential-modal" id="udyamCertModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="udyamCertTitle">
+    <div class="credential-modal-backdrop" data-close-certificate="true"></div>
+    <div class="credential-modal-panel">
+      <button class="credential-modal-close" type="button" aria-label="Close Udyam certificate"
+        data-close-certificate="true">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <p class="credential-modal-label" id="udyamCertTitle">Udyam Registration Certificate • Ministry of MSME</p>
+      <img class="credential-modal-image" src="assets/images/udyam_verified_poster.jpg"
+        alt="Towards My Bharat officially registered and government recognized as MSME under Udyam Registration"
+        width="768" height="1024" loading="lazy">
+    </div>
+  </div>
 
   <!-- Scripts -->
   <script src="script.js"></script>

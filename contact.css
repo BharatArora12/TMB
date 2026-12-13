@@ -104,7 +104,7 @@ html[data-theme="dark"] .contact-section {
   font-weight: 500;
 }
 
-.contact-intro > p {
+.contact-intro>p {
   max-width: 440px;
   color: var(--contact-text-muted);
   font-size: 1rem;
@@ -178,6 +178,24 @@ html[data-theme="dark"] .contact-note {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-udyam-tag:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.contact-udyam-tag:focus-visible {
+  outline: 2px solid var(--contact-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .contact-udyam-tag .material-symbols-outlined {
@@ -420,6 +438,7 @@ html[data-theme="dark"] .submit-btn:hover:not(:disabled) {
     opacity: 0;
     transform: translateY(-4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -574,6 +593,7 @@ html[data-theme="dark"] .btn-mailto-fallback:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lens: 'Inner life',
       description: 'Reflections on practice, meaning, and the wisdom that steadies a life.',
       image: 'varanasi-ghats.jpg',
-      alt: 'Aerial view of the Varanasi ghats and ancient temples glowing in golden sunset light'
+      alt: 'The Varanasi ghats along the river at sunrise'
     },
     {
       id: 'cultural',
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lens: 'Living traditions',
       description: 'The customs, arts, and shared rituals that keep a culture in motion.',
       image: 'gallery-celebrations.jpg',
-      alt: 'A Bharatanatyam dancer performing gracefully in traditional attire before a Nataraja idol'
+      alt: 'A community celebrating together'
     },
     {
       id: 'historical',
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lens: 'Memory & heritage',
       description: 'Stories from our past, read with care and carried into the present.',
       image: 'research-archive.jpg',
-      alt: 'Intricate stone carvings and the iconic chariot wheel of the Konark Sun Temple'
+      alt: 'Historical research materials and archival references'
     },
     {
       id: 'political',
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 'modern-mind-ancient-vedas',
       slug: 'modern-mind-ancient-vedas',
       image: 'blog-vedas-scholar.jpg',
-      alt: 'Indian classical dancers performing traditional Bharatanatyam in vibrant colourful silhouettes',
+      alt: 'Young Vedic scholar reciting sacred Sanskrit mantras by the holy Ganga at sunrise in Kashi',
       categoryId: 'cultural',
       readTime: '04 min read',
       title: 'Modern Mind, Ancient Legacy: Rediscovering the Vedas',
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 'sardar-vallabhbhai-patel',
       slug: 'sardar-patel',
       image: 'blog-sardar-patel.jpg',
-      alt: 'Black and white close-up portrait of Sardar Vallabhbhai Patel, the Iron Man of India',
+      alt: 'Sardar Vallabhbhai Patel, the Iron Man of India, statesman of national unity',
       categoryId: 'political',
       readTime: '05 min read',
       title: 'Iron Man of India: Pillar of National Unity',
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 'lal-bahadur-shastri',
       slug: 'lal-bahadur-shastri',
       image: 'blog-shastri-portrait.jpg',
-      alt: 'Black and white photograph of Lal Bahadur Shastri, second Prime Minister of India',
+      alt: 'Dignified editorial portrait of Lal Bahadur Shastri, second Prime Minister of India',
       categoryId: 'historical',
       readTime: '05 min read',
       title: 'Lal Bahadur Shastri: Soul of Self-Reliance and Dignity',
@@ -144,13 +144,13 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 'sundarkand-lessons',
       slug: 'sundarkand-lessons',
       image: 'blog-sundarkand.jpg',
-      alt: 'Sri Hanuman Ji in deep meditation, seated in a serene and peaceful pose',
+      alt: 'Sri Hanuman Ji standing at the cliff overlooking the vast ocean before leaping to Lanka in the Sundarkand',
       categoryId: 'spiritual',
       readTime: '05 min read',
       title: '“Every Success Needs Struggle”: Lessons from Sundarkand for Today’s Generation',
       description: 'How Hanuman Ji’s journey across the ocean, conquering inner self-doubt, and the mindset of Nishkama Karma teach us that true strength begins within.',
       url: 'blog-sundarkand-lessons.html'
-    },
+    }
   ];
 
   const getCategory = (categoryId) => blogCategories.find((category) => category.id === categoryId);
@@ -459,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
    *   or pressing the Escape key.
    * - Manages `aria-hidden` attribute for assistive technology.
    */
-  const udyamCredentialButton = document.querySelector('.hero-credential');
+  const udyamCredentialButtons = document.querySelectorAll('button.hero-credential, .contact-udyam-tag, #contactUdyamBtn');
   const udyamCertModal = document.getElementById('udyamCertModal');
   const closeCertificateButtons = document.querySelectorAll('[data-close-certificate]');
 
@@ -474,14 +474,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = shouldOpen ? 'hidden' : '';
   };
 
-  if (udyamCredentialButton && udyamCertModal) {
-    udyamCredentialButton.addEventListener('click', () => toggleUdyamCert(true));
-    // Keyboard activation (Enter or Space)
-    udyamCredentialButton.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleUdyamCert(true);
-      }
+  if (udyamCredentialButtons.length && udyamCertModal) {
+    udyamCredentialButtons.forEach((btn) => {
+      btn.addEventListener('click', () => toggleUdyamCert(true));
+      // Keyboard activation (Enter or Space)
+      btn.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleUdyamCert(true);
+        }
+      });
     });
   }
 
@@ -571,8 +573,8 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       index: '01',
       tag: 'Digital Media & Storytelling',
-      title: 'Breaking The Shackles Of Mental Colonialism Through Digital Storytelling.',
-      tagline: '',
+      title: 'Social Media Videos',
+      tagline: 'Breaking The Shackles Of Mental Colonialism Through Digital Storytelling.',
       storyParagraphs: [
         'We create engaging short-form videos exploring Bharat’s untold history, cultural traditions, ancient wisdom, spirituality, and current affairs. Through stories, facts, and thought-provoking questions, we help today’s generation rediscover its roots, question what they know, and understand the why behind it.',
         'Our mission is simple: bridge the gap between modern India and its ancient knowledge, one story at a time, nurturing an Army of Proud Bharatiyas.'
@@ -605,7 +607,6 @@ document.addEventListener('DOMContentLoaded', () => {
       tag: 'Description',
       title: 'Online Courses',
       tagline: 'Learning beyond textbooks. Growing beyond classrooms.',
-      overview: 'We serve completely new & fresh dimensions in our courses & curricula.',
       descriptionSections: [
         {
           title: 'Why are we so confident?',
@@ -637,71 +638,177 @@ document.addEventListener('DOMContentLoaded', () => {
       closingSection: {
         title: 'What do we nurture?',
         body: "Through personality development, soft skills training, spirituality, and mindfulness, we help young minds build confidence, discipline, and a deeper understanding of life. Our online courses connect India's younger generation with ancient Indian wisdom and spiritual practices while preparing them for the modern world."
+      },
+      card3Content: {
+        title: 'What We Teach',
+        tagline: 'Ancient Knowledge Empowered with Modern Skills.',
+        pillars: [
+          {
+            icon: 'record_voice_over',
+            title: 'Communication & Public Speaking Skills',
+            desc: 'Speech writing, storytelling, public speaking, and confident expression.'
+          },
+          {
+            icon: 'groups',
+            title: 'Personality Development & Soft Skills',
+            desc: 'Confidence, leadership, creativity, critical thinking and interpersonal skills.'
+          },
+          {
+            icon: 'self_improvement',
+            title: 'Spirituality & Mindfulness',
+            desc: 'Ancient Indian wisdom, scriptures, meditation, mantra chanting, and mindful living.'
+          },
+          {
+            icon: 'schedule',
+            title: 'Discipline & Daily Routine',
+            desc: 'Healthy habits, morning routines, self-discipline, grounding, and self-awareness.'
+          }
+        ]
+      },
+      card4Content: {
+        title: 'TMB Spiritual Summer Camp 2026',
+        tagline: 'A summer of learning, discovery, and reconnecting with our roots.',
+        meta: [
+          { label: 'Online', value: 'Learning Format' },
+          { label: 'Summer Vacation', value: 'Programme' }
+        ],
+        closingMessage: 'The Roots of Yesterday. The Confidence of Tomorrow.'
+      },
+      card5Content: {
+        title: 'Upcoming Programmes & Parents Feedback',
+        sectionLinks: [
+          {
+            index: '05',
+            title: 'Upcoming Programmes',
+            description: 'Explore our programmes and learning opportunities.',
+            href: '#voices'
+          },
+          {
+            index: '06',
+            title: 'Parents Feedback',
+            description: 'Read what parents and families have shared.',
+            href: '#testimonials'
+          }
+        ]
       }
     },
     {
       index: '03',
-      tag: 'Learning Approach',
-      title: 'What We Teach',
-      tagline: 'Ancient Knowledge Empowered with Modern Skills.',
-      overview: '',
-      hidePillarsHeading: true,
-      pillars: [
+      tag: 'Workshops',
+      title: 'Workshops',
+      tagline: 'Beyond Classrooms. Inspiring Minds. Creating Impact.',
+      overview: [
+        'From schools and educational institutions to online and offline platforms, we conduct interactive workshops that make learning meaningful, practical, and engaging. Our sessions explore diverse themes, including yoga and wellness, effective study techniques and how to score good marks, the science behind spirituality, and personal growth.',
+        'Through these workshops, we aim to inspire curiosity, build awareness, and encourage meaningful learning.'
+      ],
+      galleryTitle: 'Photographs from our workshops',
+      galleryImages: [
         {
-          icon: 'record_voice_over',
-          title: 'Communication & Public Speaking Skills',
-          desc: 'Speech writing, storytelling, public speaking, and confident expression.'
+          src: 'assets/images/course-kids-learning.jpg',
+          alt: 'School session workshop with young students',
+          caption: 'School sessions'
         },
         {
-          icon: 'groups',
-          title: 'Personality Development & Soft Skills',
-          desc: 'Confidence, leadership, creativity, critical thinking and interpersonal skills.'
+          src: 'assets/images/gallery-outdoor-retreat.jpg',
+          alt: 'Yoga and wellness workshop in a natural environment',
+          caption: 'Yoga & wellness sessions'
         },
         {
-          icon: 'self_improvement',
-          title: 'Spirituality & Mindfulness',
-          desc: 'Ancient Indian wisdom, scriptures, meditation, mantra chanting, and mindful living.'
-        },
-        {
-          icon: 'schedule',
-          title: 'Discipline & Daily Routine',
-          desc: 'Healthy habits, morning routines, self-discipline, grounding, and self-awareness.'
+          src: 'assets/images/community-workshop.jpg',
+          alt: 'Interactive workshop group activities and discussions',
+          caption: 'Interactive activities'
         }
       ],
+      closingSection: {
+        title: 'Want to Host a Workshop?',
+        body: 'Interested in conducting a workshop at your school, institution, or organisation? We would love to collaborate. We offer both online and offline workshops tailored to your audience.'
+      },
+      ctaButton: {
+        text: 'Contact Us to Host a Workshop',
+        href: '#contact'
+      }
     },
     {
       index: '04',
-      tag: 'Our First Initiative',
-      title: 'TMB Spiritual Summer Camp 2026',
-      tagline: 'A summer of learning, discovery, and reconnecting with our roots.',
-      overview: '',
-      metaBeforeGallery: true,
-      meta: [
-        { label: 'Online', value: 'Learning Format' },
-        { label: 'Summer Vacation', value: 'Programme' }
+      tag: 'NGO Partnerships',
+      title: 'NGO Partnerships',
+      tagline: 'Together, For a Better Bharat.',
+      galleryBeforeOverview: true,
+      overview: [
+        'Towards My Bharat aims to ignite the fire of patriotism and work towards creating an Army of Proud Bharatiyas. For over three years, we have been working selflessly with NGOs like All World Gayatri Pariwar, conducting free seminars, webinars, Bal Sanskar Shalas, youth camps, and offline sessions.',
+        "From young children and teenagers to youth and adults, our efforts are focused on bringing meaningful change in people's lives. We have witnessed children grow in confidence, develop better personalities, and connect more deeply with their values. We have also been part of initiatives such as women empowerment programmes. We do this work without expecting anything in return, simply because we want to see India shine brighter."
       ],
-      galleryTitle: 'Camp photographs and learning activities',
-      galleryImages: [],
-      closingMessage: 'The Roots of Yesterday. The Confidence of Tomorrow.'
+      galleryTitle: 'Photographs from our NGO initiatives',
+      galleryImages: [
+        {
+          src: 'assets/images/course-kids-learning.jpg',
+          alt: 'Bal Sanskar Shala sessions teaching values and character to children',
+          caption: 'Bal Sanskar Shala sessions'
+        },
+        {
+          src: 'assets/images/youth-nation-building.jpg',
+          alt: 'Youth camps, seminars and webinars building leadership',
+          caption: 'Youth camps & seminars'
+        },
+        {
+          src: 'assets/images/course-adults-dharma.jpg',
+          alt: 'Women empowerment and community learning programmes',
+          caption: 'Women empowerment initiatives'
+        }
+      ],
+      closingSection: {
+        title: 'Want to Collaborate With Us?',
+        body: 'If your NGO or organisation shares this vision and wishes to create a meaningful impact together, we would love to hear from you.'
+      },
+      ctaButton: {
+        text: 'Partner With Us',
+        href: '#contact'
+      }
     },
     {
       index: '05',
-      tag: 'Explore TMB',
-      title: 'Upcoming Programmes & Parents Feedback',
-      sectionLinks: [
+      tag: 'Global Voice',
+      title: 'Global Voice',
+      tagline: "Indians in Europe: Taking Bharat's Voice to the World.",
+      overview: "Our founder, Nidhi Satija, represented India across European countries, particularly the Baltic nations, during the Russia–Ukraine war crisis through the Erasmus student exchange programme. Along with her team, she conducted yoga sessions and shared the richness of Indian culture with international communities. Through international cultural exchange, global youth representation, and collaborations with international universities, we aim to build bridges between nations, take India's ancient wisdom beyond borders, and make the Indian voice heard across the world.",
+      galleryTitle: 'Our Global Footprint',
+      galleryImages: [
         {
-          index: '05',
-          title: 'Upcoming Programmes',
-          description: 'Explore our programmes and learning opportunities.',
-          href: '#voices'
+          src: 'assets/images/about-yagya-poster.jpg',
+          alt: 'Bharatiya Cultural Representation in Europe',
+          caption: 'Bharatiya Cultural Representation'
         },
         {
-          index: '06',
-          title: 'Parents Feedback',
-          description: 'Read what parents and families have shared.',
-          href: '#testimonials'
+          src: 'assets/images/IMG-20220616-WA0010 (1).jpg',
+          alt: 'International Cultural Exchange with Baltic communities',
+          caption: 'International Cultural Exchange'
+        },
+        {
+          src: 'assets/images/IMG-20220518-WA0006 (1).jpg',
+          alt: 'Global Youth Representation through Erasmus exchange',
+          caption: 'Global Youth Representation'
+        },
+        {
+          src: 'assets/images/IMG-20220503-WA0101 (2).jpg',
+          alt: 'International University Collaborations across Europe',
+          caption: 'International University Collaborations'
+        },
+        {
+          src: 'assets/images/gallery-outdoor-retreat.jpg',
+          alt: "Taking India's ancient wisdom and yoga worldwide",
+          caption: "Taking India's Wisdom Worldwide"
+        },
+        {
+          src: 'assets/images/DSC_0172.JPG',
+          alt: 'Global Indian Voice representing Bharat beyond borders',
+          caption: 'Global Indian Voice'
         }
-      ]
+      ],
+      closingMessage: 'Honouring Our Roots. Representing Bharat Beyond Borders.',
+      ctaButton: {
+        text: 'Partner With Us',
+        href: '#contact'
+      }
     }
   ];
 
@@ -800,6 +907,25 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       ` : '';
 
+      const overviewMarkup = data.overview
+        ? (Array.isArray(data.overview)
+          ? data.overview.map(p => `<p class="modal-overview" style="margin-bottom: 0.85rem;">${p}</p>`).join('')
+          : `<p class="modal-overview">${data.overview}</p>`)
+        : '';
+      const galleryMarkup = data.galleryImages && data.galleryImages.length ? `
+        <section class="modal-image-gallery${['02', '03', '04'].includes(data.index) ? ' modal-image-gallery-two-mobile' : ''}" aria-labelledby="modalGalleryTitle">
+          <h3 class="modal-pillars-heading" id="modalGalleryTitle">${data.galleryTitle || 'Images'}</h3>
+          <div class="modal-image-gallery-grid">
+            ${data.galleryImages.map(image => `
+              <figure class="modal-gallery-image">
+                <img src="${image.src}" alt="${image.alt}" loading="lazy">
+                <figcaption>${image.caption}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
       // Stop automated transitions while user reads initiative details
       stopAutoplay();
       workDetailModal.classList.toggle('has-featured-story', Boolean(data.featuredVideos));
@@ -821,7 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="modal-featured-title" id="modalFeaturedTitle">Stories worth discovering</h3>
             <div class="modal-featured-grid">
               ${data.featuredVideos.map((video, videoIndex) => `
-                <figure class="modal-featured-item">
+                <figure class="modal-featured-item${video.title === 'Untold History' ? ' modal-reel-untold-history' : ''}">
                   <button type="button" class="modal-featured-play" data-reel-index="${videoIndex}"
                     data-reel-title="${video.title}" data-reel-url="${video.url}" aria-label="Play ${video.title}">
                     <img src="${video.cover}" alt="" loading="lazy">
@@ -833,14 +959,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </section>
           <section class="modal-more-discover" aria-label="Explore more">
-            <h3>There’s more to discover.</h3>
-            <p>Explore our stories, videos and conversations.</p>
-            <div class="modal-social-links">
-              <a href="https://linktr.ee/TowardsMyBharat_TMB" target="_blank" rel="noopener noreferrer">Visit our Social Media Platform</a>
-            </div>
+            <p class="modal-discover-line">On Towards my Bharat <a href="https://linktr.ee/TowardsMyBharat_TMB" target="_blank" rel="noopener noreferrer" class="modal-discover-link">visit our social media platform</a>.</p>
           </section>
         ` : `
-          ${data.overview ? `<p class="modal-overview">${data.overview}</p>` : ''}
+          ${data.galleryBeforeOverview ? galleryMarkup : ''}
+          ${overviewMarkup}
           ${data.descriptionSections && data.descriptionSections.length ? `
             <div class="modal-course-copy">
               ${data.descriptionSections.map(section => `
@@ -852,25 +975,21 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           ` : ''}
           ${data.metaBeforeGallery ? metaStripMarkup : ''}
-          ${data.galleryImages && data.galleryImages.length ? `
-            <section class="modal-image-gallery" aria-labelledby="modalGalleryTitle">
-              <h3 class="modal-pillars-heading" id="modalGalleryTitle">${data.galleryTitle || 'Images'}</h3>
-              <div class="modal-image-gallery-grid">
-                ${data.galleryImages.map(image => `
-                  <figure class="modal-gallery-image">
-                    <img src="${image.src}" alt="${image.alt}" loading="lazy">
-                    <figcaption>${image.caption}</figcaption>
-                  </figure>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
+          ${data.galleryBeforeOverview ? '' : galleryMarkup}
           ${data.closingMessage ? `<p class="modal-ending-note">${data.closingMessage}</p>` : ''}
           ${data.closingSection ? `
             <div class="modal-course-copy modal-course-closing">
               <section>
                 <h3>${data.closingSection.title}</h3>
                 <p>${data.closingSection.body}</p>
+                ${data.closingSection.cta ? `
+                  <div style="margin-top: 1.1rem;">
+                    <a href="${data.closingSection.cta.href}" class="btn btn-primary work-modal-cta-btn" style="display: inline-flex;">
+                      <span>${data.closingSection.cta.text}</span>
+                      <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                  </div>
+                ` : ''}
               </section>
             </div>
           ` : ''}
@@ -900,13 +1019,65 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           ` : ''}
           ${data.metaBeforeGallery ? '' : metaStripMarkup}
+          ${data.card3Content ? `
+            <section class="modal-sub-section">
+              <h3 class="modal-sub-title">${data.card3Content.title}</h3>
+              ${data.card3Content.tagline ? `<p class="modal-sub-tagline">${data.card3Content.tagline}</p>` : ''}
+              ${data.card3Content.pillars && data.card3Content.pillars.length ? `
+                <div class="modal-pillars-grid">
+                  ${data.card3Content.pillars.map(pillar => `
+                    <div class="modal-pillar-item">
+                      <h4><span class="material-symbols-outlined">${pillar.icon}</span> ${pillar.title}</h4>
+                      <p>${pillar.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </section>
+          ` : ''}
+          ${data.card4Content ? `
+            <section class="modal-sub-section">
+              <h3 class="modal-sub-title">${data.card4Content.title}</h3>
+              ${data.card4Content.tagline ? `<p class="modal-sub-tagline">${data.card4Content.tagline}</p>` : ''}
+              ${data.card4Content.meta && data.card4Content.meta.length ? `
+                <div class="modal-meta-strip${data.card4Content.meta.length === 2 ? ' modal-meta-strip-two' : ''}">
+                  ${data.card4Content.meta.map(m => `
+                    <div class="modal-meta-col">
+                      <span class="modal-meta-label">${m.label}</span>
+                      <span class="modal-meta-value">${m.value}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+              ${data.card4Content.closingMessage ? `<p class="modal-ending-note" style="margin-bottom: 0;">${data.card4Content.closingMessage}</p>` : ''}
+            </section>
+          ` : ''}
+          ${data.card5Content ? `
+            <section class="modal-sub-section">
+              <h3 class="modal-sub-title" style="margin-bottom: 1.25rem;">${data.card5Content.title}</h3>
+              ${data.card5Content.sectionLinks && data.card5Content.sectionLinks.length ? `
+                <nav class="modal-section-links" aria-label="Explore programmes and feedback">
+                  ${data.card5Content.sectionLinks.map(link => `
+                    <a class="modal-section-link" href="${link.href}">
+                      <span class="modal-section-link-index">${link.index}</span>
+                      <span class="modal-section-link-copy">
+                        <strong>${link.title}</strong>
+                        <span>${link.description}</span>
+                      </span>
+                      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  `).join('')}
+                </nav>
+              ` : ''}
+            </section>
+          ` : ''}
           <div class="modal-actions">
-            ${data.sectionLinks && data.sectionLinks.length ? '' : `
-              <a href="#voices" class="btn btn-primary work-modal-cta-btn">
-                <span>Participate &amp; Join</span>
+            ${(data.ctaButton || data.overview || data.descriptionSections || data.card5Content || (data.sectionLinks && data.sectionLinks.length)) ? `
+              <a href="${(data.ctaButton && data.ctaButton.href) || '#voices'}" class="btn btn-primary work-modal-cta-btn">
+                <span>${(data.ctaButton && data.ctaButton.text) || 'Participate &amp; Join'}</span>
                 <span class="material-symbols-outlined">arrow_forward</span>
               </a>
-            `}
+            ` : ''}
             <button type="button" class="modal-btn-close" id="workModalInnerClose">Close Details</button>
           </div>
         `}
@@ -946,9 +1117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       workDetailModal.classList.remove('is-open');
       workDetailModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      if (!isMouseInsideSection) {
-        startAutoplay();
-      }
+      startAutoplay();
     };
 
     // Modal close button in header
@@ -1145,7 +1314,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Helper function to smoothly bring any slide/box to the center front
     const bringCardToFront = (targetIdx) => {
-      stopAutoplay();
       const normalizedTarget = ((targetIdx % totalCards) + totalCards) % totalCards;
       if (normalizedTarget === currentIndex) return;
 
@@ -1154,6 +1322,7 @@ document.addEventListener('DOMContentLoaded', () => {
       while (diff < -totalCards / 2) diff += totalCards;
       slideDirection = diff >= 0 ? 1 : -1;
       updateSlider(normalizedTarget);
+      startAutoplay();
     };
 
     // -------------------------------------------------------------------------
@@ -1179,13 +1348,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // -----------------------------------------------------------------------
       card.addEventListener('click', (e) => {
         e.preventDefault();
-        stopAutoplay();
         if (idx !== currentIndex) {
           // Side card clicked — bring it to center, no modal yet
           hoverCooldownUntil = Date.now() + HOVER_COOLDOWN_MS;
           bringCardToFront(idx);
         } else {
           // Already the active center card — open the details modal
+          stopAutoplay();
           openDetailModal(idx);
         }
       });
@@ -1274,7 +1443,6 @@ document.addEventListener('DOMContentLoaded', () => {
     tabs.forEach((tab) => {
       tab.addEventListener('click', (e) => {
         e.stopPropagation();
-        stopAutoplay();
         const targetIdx = parseInt(tab.getAttribute('data-index'), 10);
         if (!isNaN(targetIdx)) {
           bringCardToFront(targetIdx);
@@ -1283,7 +1451,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       tab.addEventListener('pointerenter', (event) => {
         if (event.pointerType === 'touch') return;
-        stopAutoplay();
         const targetIdx = parseInt(tab.getAttribute('data-index'), 10);
         if (!isNaN(targetIdx) && targetIdx !== currentIndex) {
           bringCardToFront(targetIdx);
@@ -1295,18 +1462,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) {
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        stopAutoplay();
         slideDirection = -1;
         updateSlider(currentIndex - 1);
+        startAutoplay();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        stopAutoplay();
         slideDirection = 1;
         updateSlider(currentIndex + 1);
+        startAutoplay();
       });
     }
 
@@ -1314,14 +1481,14 @@ document.addEventListener('DOMContentLoaded', () => {
     workSlider.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stopAutoplay();
         slideDirection = -1;
         updateSlider(currentIndex - 1);
+        startAutoplay();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stopAutoplay();
         slideDirection = 1;
         updateSlider(currentIndex + 1);
+        startAutoplay();
       }
     });
 
@@ -1346,9 +1513,7 @@ document.addEventListener('DOMContentLoaded', () => {
           updateSlider(currentIndex + 1);
         }
       }
-      if (!isMouseInsideSection) {
-        startAutoplay();
-      }
+      startAutoplay();
     });
 
     workSlider.addEventListener('mousedown', (e) => {
@@ -1372,17 +1537,16 @@ document.addEventListener('DOMContentLoaded', () => {
           updateSlider(currentIndex + 1);
         }
       }
-      if (!isMouseInsideSection) {
-        startAutoplay();
-      }
+      startAutoplay();
     });
 
-    // Autoplay: Automatically advances to next card every 3.5 seconds
-    const AUTOPLAY_INTERVAL = 3500;
+    // Autoplay: Automatically advances to next card every 1.5 seconds
+    const AUTOPLAY_INTERVAL = 1500;
 
     const startAutoplay = () => {
       if (autoplayTimer) clearInterval(autoplayTimer);
-      if (isMouseInsideSection) return;
+      if (workDetailModal && workDetailModal.classList.contains('is-open')) return;
+      if (workReelModal && workReelModal.classList.contains('is-open')) return;
       autoplayTimer = setInterval(() => {
         slideDirection = 1;
         updateSlider(currentIndex + 1);
@@ -1396,20 +1560,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Track mouse inside the entire initiatives section
     const initiativesSection = document.getElementById('initiatives');
-    if (initiativesSection) {
-      initiativesSection.addEventListener('mouseenter', () => {
-        isMouseInsideSection = true;
-        stopAutoplay();
-      });
-      initiativesSection.addEventListener('mouseleave', () => {
-        isMouseInsideSection = false;
-        if (!workDetailModal || !workDetailModal.classList.contains('is-open')) {
-          startAutoplay();
-        }
-      });
-    }
 
     // Responsive update on window resize
     window.addEventListener('resize', () => {
@@ -1419,26 +1570,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial render
     updateSlider(0);
 
-    // Smart viewport observer: only run autoplay when initiatives section is in view
+    // Start autoplay immediately
+    startAutoplay();
+
+    // Smart viewport observer: only pause autoplay when initiatives section is completely out of view
     if (initiativesSection && 'IntersectionObserver' in window) {
       let wasInitiativesInView = false;
       const sliderObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             if (!wasInitiativesInView) {
-              updateSlider(0);
+              updateSlider(currentIndex);
               wasInitiativesInView = true;
             }
-            if (!isMouseInsideSection) startAutoplay();
+            startAutoplay();
           } else {
             wasInitiativesInView = false;
             stopAutoplay();
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.05 });
       sliderObserver.observe(initiativesSection);
-    } else {
-      startAutoplay();
     }
   }
 
@@ -1496,7 +1648,7 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileNav = document.getElementById('mobileNav');
-  
+
   if (mobileToggle && mobileNav) {
     mobileToggle.addEventListener('click', () => {
       mobileNav.classList.toggle('open');
@@ -1686,8 +1838,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progress < 1.0) {
           // Sprouting & spring unfurl until original numbers appear
           const growth = Math.min(1, (progress - thresh) / 0.04);
-          const pop = growth < 0.7 
-            ? (growth / 0.7) * 1.15 
+          const pop = growth < 0.7
+            ? (growth / 0.7) * 1.15
             : 1.15 - ((growth - 0.7) / 0.3) * 0.15;
           finalScale = scale * pop;
           opacity = Math.min(1, growth * 1.8);
@@ -1824,7 +1976,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const footerCopyButtons = document.querySelectorAll('.footer-copy-btn');
   footerCopyButtons.forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const email = btn.dataset.copy || 'info@towardsmybharat.in';
+      const email = btn.dataset.copy || 'info@towardsmybharat.com';
       try {
         await navigator.clipboard.writeText(email);
         const icon = btn.querySelector('.material-symbols-outlined');
@@ -1845,7 +1997,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ============================================================================
-  // MODULE 12: INSTITUTIONAL INQUIRY BANNER DIRECT GMAIL REDIRECT
+  // MODULE 12: INSTITUTIONAL INQUIRY BANNER & CONTACT CARDS GMAIL REDIRECT
   // ============================================================================
   const inquireBanner = document.getElementById('coursesInquireBanner');
   if (inquireBanner) {
@@ -1868,6 +2020,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Contact Cards (Pitch a collaboration / Reach the team / See open roles)
+  const contactCards = document.querySelectorAll('.contact-card[data-href]');
+  contactCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const url = card.getAttribute('data-href');
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.closest('a')) return;
+        e.preventDefault();
+        const url = card.getAttribute('data-href');
+        if (url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      }
+    });
+  });
 
   // ============================================================================
   // MODULE 13: ENDLESS SEAMLESS FIELD GALLERY MARQUEE
