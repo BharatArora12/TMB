@@ -1690,10 +1690,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Parse counters configuration
   const counterItems = impactCounters.map((el) => {
+    const start = Number(el.dataset.countStart) || 0;
     const target = Number(el.dataset.countUp) || 0;
     const suffix = el.dataset.countSuffix || '';
     const compact = el.dataset.countFormat === 'compact';
-    return { el, target, suffix, compact };
+    return { el, start, target, suffix, compact };
   });
 
   // Value formatting function
@@ -1814,12 +1815,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 1. Update Numbers (synchronized with leaf growth)
-    counterItems.forEach(({ el, target, suffix, compact }) => {
+    counterItems.forEach(({ el, start, target, suffix, compact }) => {
       if (isPeak) {
         el.textContent = formatCounterValue(target, compact, suffix);
         el.classList.add('is-peak');
       } else {
-        const currentVal = Math.min(target, Math.round(target * progress));
+        const currentVal = Math.min(target, Math.round(start + (target - start) * progress));
         el.textContent = formatCounterValue(currentVal, compact, suffix);
         el.classList.remove('is-peak');
       }
@@ -1924,9 +1925,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize
   if (impactMetrics && counterItems.length > 0) {
-    // Set initial 0 values
-    counterItems.forEach(({ el, suffix, compact }) => {
-      el.textContent = formatCounterValue(0, compact, suffix);
+    // Set initial counter values
+    counterItems.forEach(({ el, start, suffix, compact }) => {
+      el.textContent = formatCounterValue(start, compact, suffix);
     });
 
     // User replay interactions
