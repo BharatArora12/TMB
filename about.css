@@ -489,6 +489,7 @@ html[data-theme="dark"] .rail-item-underline {
   display: flex;
   flex-direction: column;
   padding-bottom: 8vh;
+  min-width: 0;
 }
 
 /* Base Chapter Card */
@@ -496,6 +497,7 @@ html[data-theme="dark"] .rail-item-underline {
   position: sticky;
   top: 110px;
   min-height: calc(100vh - 140px);
+  min-width: 0;
   margin-bottom: 45vh;
   border-radius: 24px;
   overflow: hidden;
@@ -1164,25 +1166,34 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   filter: grayscale(100%) contrast(1.06);
 }
 
+.team-overlap-card--bharat {
+  gap: 1.15rem;
+}
+
 .team-overlap-media--bharat {
-  background: #FFFFFF;
-  aspect-ratio: 4 / 5;
-  max-width: 215px;
-  padding: 4px;
-  border: 1px solid rgba(46, 93, 58, 0.14);
+  flex: 0 0 38%;
+  max-width: 265px;
+  aspect-ratio: 404 / 593;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .team-overlap-media--bharat img {
   object-fit: contain;
   object-position: center bottom;
   filter: none;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 .team-overlap-panel {
   position: relative;
   z-index: 2;
   flex: 1;
+  min-width: 0;
   margin-left: -52px;
   padding: clamp(1.05rem, 1.8vw, 1.45rem) clamp(1.2rem, 2vw, 1.7rem);
   border-radius: 16px;
@@ -1192,6 +1203,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.3s ease,
     box-shadow 0.35s ease;
+}
+
+.team-overlap-card--bharat .team-overlap-panel {
+  margin-left: 0;
 }
 
 .team-overlap-card:hover .team-overlap-panel {
@@ -1538,6 +1553,19 @@ html[data-theme="dark"] .btn-outline-light:hover {
     width: 92%;
     align-self: center;
     padding: 1.15rem 1.15rem;
+  }
+
+  .team-overlap-media--bharat {
+    max-width: 245px;
+  }
+
+  .team-overlap-card--bharat {
+    gap: 0.75rem;
+  }
+
+  .team-overlap-card--bharat .team-overlap-panel {
+    margin-top: 0;
+    width: 100%;
   }
 
   #section-team {
