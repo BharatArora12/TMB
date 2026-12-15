@@ -878,248 +878,132 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 /* ==========================================================================
-   ABOUT TEAM SHOWCASE (Card 03 — Staggered Architectural Dossiers)
+   ABOUT TEAM SHOWCASE (Card 03 — Overlapping Portrait + Dark Bio Card)
    ========================================================================== */
 .team-editorial-duo {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 1.75rem;
-  max-width: 850px;
+  gap: 2.25rem;
+  margin-bottom: 2rem;
+  max-width: 900px;
 }
 
-.team-dossier-card {
+.team-overlap-card {
   position: relative;
-  display: grid;
-  grid-template-columns: 215px minmax(0, 1fr);
-  gap: 2rem;
+  display: flex;
   align-items: center;
-  padding: 1.55rem 1.75rem;
-  border-radius: 22px;
-  background: var(--story-mini-surface, rgba(255, 255, 255, 0.66));
-  border: 1px solid var(--story-border, #D5E2D0);
-  box-shadow: 0 10px 28px rgba(46, 93, 58, 0.07);
-  overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.4s ease;
+  width: 100%;
 }
 
-.team-dossier-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 14% 25%, rgba(167, 201, 87, 0.16) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-.team-dossier-card--reversed {
-  grid-template-columns: minmax(0, 1fr) 215px;
-}
-
-.team-dossier-card--reversed::before {
-  background: radial-gradient(circle at 86% 25%, rgba(167, 201, 87, 0.16) 0%, transparent 55%);
-}
-
-.team-dossier-card--reversed .team-frame-sculpt {
-  order: 2;
-}
-
-.team-dossier-card--reversed .team-dossier-content {
-  order: 1;
-}
-
-.team-dossier-card:hover {
-  transform: translateY(-3px);
-  background: var(--story-mini-hover, #E3EDE0);
-  border-color: var(--story-accent, #2E5D3A);
-  box-shadow: 0 18px 38px rgba(46, 93, 58, 0.13);
-}
-
-.team-dossier-watermark {
-  position: absolute;
-  top: 0.4rem;
-  right: 1.15rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 4.1rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--story-accent, #2E5D3A);
-  opacity: 0.08;
-  pointer-events: none;
-  user-select: none;
-  transition: opacity 0.35s ease, transform 0.4s ease;
-}
-
-.team-dossier-card--reversed .team-dossier-watermark {
-  right: auto;
-  left: 1.15rem;
-}
-
-.team-dossier-card:hover .team-dossier-watermark {
-  opacity: 0.15;
-  transform: translateY(-2px);
-}
-
-.team-frame-sculpt {
+.team-overlap-media {
   position: relative;
-  padding: 6px;
-}
-
-.team-frame-backplate {
-  position: absolute;
-  inset: 6px;
-  border-radius: 34px 8px 34px 8px;
-  background: linear-gradient(145deg, rgba(167, 201, 87, 0.42), rgba(46, 93, 58, 0.18));
-  border: 1px solid rgba(46, 93, 58, 0.28);
-  transform: rotate(-3.5deg);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.team-dossier-card--reversed .team-frame-backplate {
-  border-radius: 8px 34px 8px 34px;
-  transform: rotate(3.5deg);
-}
-
-.team-dossier-card:hover .team-frame-backplate {
-  transform: rotate(0deg) scale(1.02);
-}
-
-.team-frame-photo {
-  position: relative;
-  z-index: 2;
-  aspect-ratio: 4 / 4.7;
-  border-radius: 32px 6px 32px 6px;
+  flex: 0 0 43%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1.06;
+  border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 28px rgba(46, 93, 58, 0.16);
+  background: #D5E2D0;
+  box-shadow: 0 14px 32px rgba(17, 26, 20, 0.14);
 }
 
-.team-dossier-card--reversed .team-frame-photo {
-  border-radius: 6px 32px 6px 32px;
-}
-
-.team-frame-photo img {
+.team-overlap-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.team-dossier-card:hover .team-frame-photo img {
-  transform: scale(1.05);
+.team-overlap-card:hover .team-overlap-media img {
+  filter: grayscale(0%) contrast(1.02);
+  transform: scale(1.03);
 }
 
-.team-frame-tag {
-  position: absolute;
-  left: 0.65rem;
-  bottom: 0.65rem;
-  z-index: 3;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(23, 47, 30, 0.84);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(167, 201, 87, 0.42);
-  color: #F6FAF4;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.team-dossier-content {
+.team-overlap-panel {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex: 1;
+  margin-left: -68px;
+  padding: clamp(1.45rem, 2.5vw, 2.15rem) clamp(1.5rem, 2.7vw, 2.35rem);
+  border-radius: 18px;
+  background: #0F1912;
+  border: 1px solid rgba(167, 201, 87, 0.18);
+  box-shadow: 0 24px 52px rgba(10, 18, 12, 0.3), 0 4px 16px rgba(10, 18, 12, 0.16);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
 }
 
-.team-role-pill {
+.team-overlap-card:hover .team-overlap-panel {
+  transform: translateY(-2px);
+  border-color: rgba(214, 158, 54, 0.38);
+  box-shadow: 0 28px 60px rgba(10, 18, 12, 0.36), 0 6px 18px rgba(10, 18, 12, 0.2);
+}
+
+.team-overlap-name {
+  font-family: 'Inter', var(--font-sans);
+  font-size: clamp(1.35rem, 2.05vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #F7FAF5;
+  margin: 0 0 0.35rem;
+}
+
+.team-overlap-role {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #D69E36;
+  margin: 0 0 1rem;
+}
+
+.team-overlap-bio {
+  font-family: var(--font-sans);
+  font-size: 0.91rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(244, 247, 243, 0.88);
+  margin: 0 0 1.3rem;
+}
+
+.team-overlap-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.team-overlap-social-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.3rem 0.78rem;
-  border-radius: 999px;
-  background: var(--story-pill, #DCE9D7);
-  border: 1px solid var(--story-border, #D5E2D0);
-  color: var(--story-accent, #2E5D3A);
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  margin-bottom: 0.55rem;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(247, 250, 245, 0.85);
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.team-role-pill .material-symbols-outlined {
-  font-size: 0.92rem;
+.team-overlap-social-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
-.team-dossier-name {
-  font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 2.3vw, 2.05rem);
-  font-weight: 700;
-  line-height: 1.12;
-  color: var(--story-heading, #2E5D3A);
-  margin: 0;
-}
-
-.team-dossier-rule {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.6rem 0 0.75rem;
-}
-
-.team-dossier-rule span {
-  width: 52px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--story-accent, #2E5D3A), rgba(167, 201, 87, 0.8));
-}
-
-.team-dossier-rule i {
-  display: block;
-  width: 5px;
-  height: 5px;
-  transform: rotate(45deg);
-  background: var(--story-accent, #2E5D3A);
-  opacity: 0.65;
-}
-
-.team-dossier-bio {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--story-body, #526B55);
-  font-weight: 500;
-  margin: 0 0 0.95rem;
-}
-
-.team-skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.team-skill-tags span {
-  padding: 0.24rem 0.68rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid var(--story-border, #D5E2D0);
-  color: var(--story-heading, #2E5D3A);
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+.team-overlap-social-btn:hover,
+.team-overlap-social-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #D69E36;
+  background: rgba(214, 158, 54, 0.14);
+  color: #FFFFFF;
+  outline: none;
 }
 
 /* Call to action & button styles */
@@ -1237,14 +1121,13 @@ html[data-theme="dark"] .btn-outline-light:hover {
     grid-template-columns: 1fr;
   }
 
-  .team-dossier-card {
-    grid-template-columns: 185px minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 1.35rem 1.45rem;
+  .team-overlap-media {
+    flex: 0 0 42%;
   }
 
-  .team-dossier-card--reversed {
-    grid-template-columns: minmax(0, 1fr) 185px;
+  .team-overlap-panel {
+    margin-left: -46px;
+    padding: 1.35rem 1.5rem;
   }
 }
 
@@ -1332,34 +1215,29 @@ html[data-theme="dark"] .btn-outline-light:hover {
   }
 
   .team-editorial-duo {
-    gap: 1.25rem;
+    gap: 1.75rem;
     margin-bottom: 1.5rem;
   }
 
-  .team-dossier-card,
-  .team-dossier-card--reversed {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-    padding: 1.35rem 1.2rem 1.3rem;
+  .team-overlap-card {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .team-dossier-card--reversed .team-frame-sculpt,
-  .team-dossier-card--reversed .team-dossier-content {
-    order: initial;
-  }
-
-  .team-dossier-card--reversed .team-dossier-watermark {
-    left: auto;
-    right: 1rem;
-  }
-
-  .team-frame-sculpt {
-    width: clamp(170px, 54vw, 225px);
+  .team-overlap-media {
+    flex: none;
+    width: 100%;
+    max-width: 340px;
     margin: 0 auto;
+    aspect-ratio: 4 / 4.1;
   }
 
-  .team-dossier-watermark {
-    font-size: 3.1rem;
+  .team-overlap-panel {
+    margin-left: 0;
+    margin-top: -36px;
+    width: 92%;
+    align-self: center;
+    padding: 1.35rem 1.25rem;
   }
 }
 
