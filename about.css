@@ -1216,6 +1216,48 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   outline: none;
 }
 
+.team-overlap-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 158, 54, 0.5);
+  background: rgba(214, 158, 54, 0.12);
+  color: #F7FAF5;
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.team-overlap-contact-btn .material-symbols-outlined {
+  font-size: 0.95rem;
+  color: #D69E36;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.team-overlap-contact-btn:hover,
+.team-overlap-contact-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #D69E36;
+  background: #D69E36;
+  color: #0F1912;
+  outline: none;
+}
+
+.team-overlap-contact-btn:hover .material-symbols-outlined,
+.team-overlap-contact-btn:focus-visible .material-symbols-outlined {
+  color: #0F1912;
+  transform: translateX(2px);
+}
+
 /* Call to action & button styles */
 .about-cta-title {
   font-family: var(--font-serif);
