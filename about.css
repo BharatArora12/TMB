@@ -358,11 +358,11 @@
   transition: background-color 0.3s ease;
 }
 
-/* Two-column layout on desktop: 280px sticky rail + fluid cards stream */
+/* Two-column layout on desktop: 185px sticky rail + wider fluid cards stream */
 .about-experience-grid {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 185px 1fr;
+  gap: 1.75rem;
   align-items: start;
   position: relative;
 }
@@ -1224,8 +1224,8 @@ html[data-theme="dark"] .btn-outline-light:hover {
    ========================================================================== */
 @media (max-width: 1024px) {
   .about-experience-grid {
-    grid-template-columns: 220px 1fr;
-    gap: 2rem;
+    grid-template-columns: 170px 1fr;
+    gap: 1.5rem;
   }
 
   .story-card {
