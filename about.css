@@ -617,6 +617,216 @@ html[data-theme="dark"] .story-card {
   color: var(--story-heading);
 }
 
+/* ==========================================================================
+   CARD 01 COMPACT SINGLE-VIEWPORT LAYOUT (Mission, Vision & 4-Image Timeline)
+   ========================================================================== */
+#section-tmb {
+  padding: clamp(1.35rem, 2.3vw, 2.1rem) clamp(1.75rem, 3vw, 2.85rem);
+}
+
+#section-tmb .card-pill {
+  margin-bottom: 0.65rem;
+}
+
+#section-tmb .card-headline {
+  font-size: clamp(1.55rem, 2.55vw, 2.2rem);
+  line-height: 1.12;
+  margin-bottom: 0.95rem;
+}
+
+.tmb-mv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.05rem;
+}
+
+.tmb-mv-card {
+  background: var(--story-mini-surface, rgba(17, 26, 20, 0.42));
+  border: 1px solid var(--story-border, rgba(167, 201, 87, 0.3));
+  border-left: 3px solid var(--story-accent, #A7C957);
+  border-radius: 14px;
+  padding: 0.85rem 1.05rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tmb-mv-card:hover {
+  background: var(--story-mini-hover, rgba(17, 26, 20, 0.68));
+}
+
+.tmb-mv-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--story-accent, #A7C957);
+  margin-bottom: 0.35rem;
+}
+
+.tmb-mv-label .material-symbols-outlined {
+  font-size: 0.95rem;
+}
+
+.tmb-mv-text {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--story-body, #D6E4D2);
+  font-weight: 500;
+  margin: 0;
+}
+
+.tmb-timeline {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--story-border, rgba(167, 201, 87, 0.3));
+}
+
+.tmb-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.tmb-timeline-kicker {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--story-accent, #A7C957);
+}
+
+.tmb-timeline-stat {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--story-heading, #F6FAF4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--story-pill, rgba(167, 201, 87, 0.15));
+  border: 1px solid var(--story-border, rgba(167, 201, 87, 0.3));
+}
+
+.tmb-timeline-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.tmb-timeline-grid::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(167, 201, 87, 0.25), #A7C957 50%, rgba(167, 201, 87, 0.25));
+  pointer-events: none;
+}
+
+.tmb-timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tmb-timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.tmb-timeline-dot {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--story-accent, #A7C957);
+  border: 2px solid #1B3823;
+  box-shadow: 0 0 0 3px rgba(167, 201, 87, 0.25);
+}
+
+.tmb-timeline-era {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--story-accent, #A7C957);
+  white-space: nowrap;
+}
+
+.tmb-timeline-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--story-mini-surface, rgba(17, 26, 20, 0.42));
+  border: 1px solid var(--story-border, rgba(167, 201, 87, 0.3));
+  height: 100%;
+  transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.tmb-timeline-step:hover .tmb-timeline-card {
+  transform: translateY(-2px);
+  border-color: var(--story-accent, #A7C957);
+  background: var(--story-mini-hover, rgba(17, 26, 20, 0.68));
+}
+
+.tmb-timeline-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(17, 26, 20, 0.6);
+}
+
+.tmb-timeline-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tmb-timeline-step:hover .tmb-timeline-thumb img {
+  transform: scale(1.05);
+}
+
+.tmb-timeline-info {
+  padding: 0.55rem 0.68rem 0.65rem;
+}
+
+.tmb-timeline-info h3 {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--story-heading, #F6FAF4);
+  margin: 0 0 0.18rem;
+}
+
+.tmb-timeline-info p {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: var(--story-body, #D6E4D2);
+  opacity: 0.9;
+  margin: 0;
+}
+
 /* Layering hierarchy: subsequent cards overlap previous ones */
 .story-card:nth-child(1) {
   z-index: 10;
@@ -1006,45 +1216,6 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   outline: none;
 }
 
-.team-overlap-contact-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 38px;
-  padding: 0 1.05rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(247, 250, 245, 0.9);
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
-}
-
-.team-overlap-contact-btn .material-symbols-outlined {
-  font-size: 0.92rem;
-  color: #D69E36;
-  transition: transform 0.22s ease;
-}
-
-.team-overlap-contact-btn:hover,
-.team-overlap-contact-btn:focus-visible {
-  transform: translateY(-2px);
-  border-color: #D69E36;
-  background: rgba(214, 158, 54, 0.14);
-  color: #FFFFFF;
-  outline: none;
-}
-
-.team-overlap-contact-btn:hover .material-symbols-outlined {
-  transform: translateX(2px);
-}
-
 /* Call to action & button styles */
 .about-cta-title {
   font-family: var(--font-serif);
@@ -1277,6 +1448,28 @@ html[data-theme="dark"] .btn-outline-light:hover {
     width: 92%;
     align-self: center;
     padding: 1.35rem 1.25rem;
+  }
+
+  #section-tmb {
+    padding: 1.65rem 1.25rem;
+  }
+
+  .tmb-mv-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .tmb-timeline-head {
+    flex-wrap: wrap;
+  }
+
+  .tmb-timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tmb-timeline-grid::before {
+    display: none;
   }
 }
 

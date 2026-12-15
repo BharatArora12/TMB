@@ -52,7 +52,7 @@
 
   <!-- Core Master Stylesheet & About Page Stacking Stylesheet -->
   <link rel="stylesheet" href="style.css?v=67">
-  <link rel="stylesheet" href="about.css?v=38">
+  <link rel="stylesheet" href="about.css?v=39">
 </head>
 
 <body class="about-page">
@@ -196,20 +196,114 @@
               From ancient roots to a sovereign youth vanguard.
             </h2>
 
-            <!-- Left-Bordered Story Paragraph -->
-            <div class="card-story-block">
-              <p class="card-story-paragraph">
-                Towards My Bharat is a sovereign youth movement creating a vital bridge between India's civilizational
-                depth and tomorrow's limitless possibilities. We unite young thinkers, researchers, and creators through
-                intellectual rigor, grassroots action, and cultural self-belief — building an awakened generation that
-                leads with purpose and unapologetic pride.
-              </p>
+            <!-- Mission & Vision (Side-by-Side) -->
+            <div class="tmb-mv-grid">
+              <div class="tmb-mv-card">
+                <div class="tmb-mv-label">
+                  <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+                  <span>OUR MISSION</span>
+                </div>
+                <p class="tmb-mv-text">
+                  Connect modern India with its ancient roots through digital storytelling, transformative learning, and
+                  selfless NGO seva—nurturing an Army of Proud Bharatiyas.
+                </p>
+              </div>
+
+              <div class="tmb-mv-card">
+                <div class="tmb-mv-label">
+                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                  <span>OUR VISION</span>
+                </div>
+                <p class="tmb-mv-text">
+                  Awaken a confident, value-rooted generation that leads with purpose and carries Bharat’s timeless
+                  wisdom from local communities to the global stage.
+                </p>
+              </div>
             </div>
 
-            <!-- Metric Stat Row -->
-            <div class="card-metric-row">
-              <div class="metric-big-num">50K+</div>
-              <div class="metric-caption">YOUTH MOBILIZED ACROSS INDIA</div>
+            <!-- Horizontal 4-Image Timeline -->
+            <div class="tmb-timeline" aria-label="Towards My Bharat journey timeline">
+              <div class="tmb-timeline-head">
+                <span class="tmb-timeline-kicker">OUR JOURNEY TIMELINE</span>
+                <span class="tmb-timeline-stat">20K+ YOUTH • 10M+ REACH</span>
+              </div>
+
+              <div class="tmb-timeline-grid">
+                <!-- Milestone 1 -->
+                <div class="tmb-timeline-step">
+                  <div class="tmb-timeline-marker">
+                    <span class="tmb-timeline-dot" aria-hidden="true"></span>
+                    <span class="tmb-timeline-era">01 · 2022 EUROPE</span>
+                  </div>
+                  <div class="tmb-timeline-card">
+                    <div class="tmb-timeline-thumb">
+                      <img src="assets/images/about-yagya-poster.jpg"
+                        alt="Representing Indian culture and yoga across European and Baltic nations" loading="lazy"
+                        decoding="async">
+                    </div>
+                    <div class="tmb-timeline-info">
+                      <h3>Global Spark</h3>
+                      <p>Cultural &amp; yoga exchange in Baltic Europe</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="tmb-timeline-step">
+                  <div class="tmb-timeline-marker">
+                    <span class="tmb-timeline-dot" aria-hidden="true"></span>
+                    <span class="tmb-timeline-era">02 · GRASSROOTS</span>
+                  </div>
+                  <div class="tmb-timeline-card">
+                    <div class="tmb-timeline-thumb">
+                      <img src="assets/images/community-workshop.jpg"
+                        alt="Bal Sanskar Shalas, youth camps, and NGO community workshops" loading="lazy"
+                        decoding="async">
+                    </div>
+                    <div class="tmb-timeline-info">
+                      <h3>NGO &amp; Seva</h3>
+                      <p>3+ years of Bal Sanskar Shalas &amp; camps</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="tmb-timeline-step">
+                  <div class="tmb-timeline-marker">
+                    <span class="tmb-timeline-dot" aria-hidden="true"></span>
+                    <span class="tmb-timeline-era">03 · LEARNING</span>
+                  </div>
+                  <div class="tmb-timeline-card">
+                    <div class="tmb-timeline-thumb">
+                      <img src="assets/images/course-kids-learning.jpg"
+                        alt="Courses and workshops connecting youth with Bharatiya values and life skills"
+                        loading="lazy" decoding="async">
+                    </div>
+                    <div class="tmb-timeline-info">
+                      <h3>Courses &amp; Workshops</h3>
+                      <p>Ancient wisdom paired with modern confidence</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="tmb-timeline-step">
+                  <div class="tmb-timeline-marker">
+                    <span class="tmb-timeline-dot" aria-hidden="true"></span>
+                    <span class="tmb-timeline-era">04 · VANGUARD</span>
+                  </div>
+                  <div class="tmb-timeline-card">
+                    <div class="tmb-timeline-thumb">
+                      <img src="assets/images/gallery-studio-podcast.jpg"
+                        alt="Digital storytelling reaching millions across India" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tmb-timeline-info">
+                      <h3>Digital Impact</h3>
+                      <p>Storytelling awakening a proud generation</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -267,9 +361,9 @@
             </div>
 
             <!-- Headline -->
-            <h2 class="card-headline">
+            <!-- <h2 class="card-headline">
               The builders shaping Bharat’s digital vanguard.
-            </h2>
+            </h2> -->
 
             <!-- Editorial Overlapping 2-Member Team Showcase -->
             <div class="team-editorial-duo">
@@ -285,7 +379,8 @@
                   <h3 class="team-overlap-name">Bharat Arora</h3>
                   <p class="team-overlap-role">LinkedIn &amp; Web Development</p>
                   <p class="team-overlap-bio">
-                    "Architecting Towards My Bharat’s web presence and digital storytelling infrastructure, Bharat builds
+                    "Architecting Towards My Bharat’s web presence and digital storytelling infrastructure, Bharat
+                    builds
                     responsive interfaces while leading the initiative’s LinkedIn positioning and outreach. From
                     structuring interactive sections to amplifying the movement’s visibility, he helps translate vision
                     into scalable web experiences."
