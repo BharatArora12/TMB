@@ -1182,6 +1182,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   overflow: visible;
 }
 
+.team-overlap-media--nikhil {
+  aspect-ratio: 397 / 554;
+}
+
 .team-overlap-media--bharat img {
   object-fit: contain;
   object-position: center bottom;
