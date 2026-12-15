@@ -1239,6 +1239,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   margin: 0 0 0.65rem;
 }
 
+.team-overlap-bio-group {
+  margin: 0 0 0.9rem;
+}
+
 .team-overlap-bio {
   font-family: var(--font-sans);
   font-size: 0.83rem;
@@ -1247,6 +1251,14 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   line-height: 1.56;
   color: rgba(244, 247, 243, 0.88);
   margin: 0 0 0.9rem;
+}
+
+.team-overlap-bio-group .team-overlap-bio {
+  margin-bottom: 0.48rem;
+}
+
+.team-overlap-bio-group .team-overlap-bio:last-child {
+  margin-bottom: 0;
 }
 
 .team-overlap-socials {
