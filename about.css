@@ -617,12 +617,9 @@ html[data-theme="dark"] .story-card {
   color: var(--story-heading);
 }
 
-/* Layering hierarchy: Card 01 scrolls cleanly through its timeline; Cards 02-03 stack */
+/* Layering hierarchy: subsequent cards overlap previous ones */
 .story-card:nth-child(1) {
-  position: relative;
-  top: auto;
   z-index: 10;
-  margin-bottom: 4rem;
 }
 
 .story-card:nth-child(2) {
@@ -881,271 +878,6 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 /* ==========================================================================
-   CARD 01: MISSION & VISION + VERTICAL TIMELINE (4 ALTERNATING MILESTONES)
-   ========================================================================== */
-.tmb-mv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2.25rem;
-}
-
-.tmb-mv-card {
-  position: relative;
-  padding: 1.45rem 1.5rem;
-  border-radius: 18px;
-  background: rgba(17, 26, 20, 0.46);
-  border: 1px solid rgba(167, 201, 87, 0.26);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.tmb-mv-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(167, 201, 87, 0.85), rgba(167, 201, 87, 0.15));
-}
-
-.tmb-mv-card:hover {
-  transform: translateY(-3px);
-  background: rgba(17, 26, 20, 0.64);
-  border-color: rgba(167, 201, 87, 0.52);
-}
-
-.tmb-mv-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.65rem;
-}
-
-.tmb-mv-tag {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #A7C957;
-}
-
-.tmb-mv-header .material-symbols-outlined {
-  color: #A7C957;
-  font-size: 1.25rem;
-  opacity: 0.9;
-}
-
-.tmb-mv-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2vw, 1.8rem);
-  font-weight: 700;
-  line-height: 1.15;
-  color: #F6FAF4;
-  margin: 0 0 0.55rem;
-}
-
-.tmb-mv-desc {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  line-height: 1.68;
-  color: #D6E4D2;
-  margin: 0;
-}
-
-.tmb-timeline-wrap {
-  position: relative;
-  margin-bottom: 2rem;
-}
-
-.tmb-timeline-label {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.tmb-timeline-label span {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  background: rgba(167, 201, 87, 0.14);
-  border: 1px solid rgba(167, 201, 87, 0.34);
-  color: #A7C957;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.tmb-timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 0.5rem 0 1rem;
-}
-
-.tmb-timeline::before {
-  content: "";
-  position: absolute;
-  top: -1.5rem;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    to bottom,
-    rgba(167, 201, 87, 0.78) 0%,
-    rgba(167, 201, 87, 0.5) 85%,
-    transparent 100%
-  );
-}
-
-.tmb-timeline-item {
-  position: relative;
-  width: calc(50% - 2.15rem);
-}
-
-.tmb-timeline-item--left {
-  align-self: flex-start;
-}
-
-.tmb-timeline-item--right {
-  align-self: flex-end;
-  margin-top: -2.75rem;
-}
-
-.tmb-timeline-dot {
-  position: absolute;
-  top: 50%;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #1B3823;
-  border: 2px solid #A7C957;
-  box-shadow: 0 0 0 4px rgba(167, 201, 87, 0.16);
-  color: #F6FAF4;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  transform: translateY(-50%);
-  z-index: 3;
-}
-
-.tmb-timeline-item--left .tmb-timeline-dot {
-  right: calc(-2.15rem - 16px);
-}
-
-.tmb-timeline-item--right .tmb-timeline-dot {
-  left: calc(-2.15rem - 16px);
-}
-
-.tmb-timeline-item::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: calc(2.15rem - 16px);
-  height: 1px;
-  background: rgba(167, 201, 87, 0.48);
-  transform: translateY(-50%);
-}
-
-.tmb-timeline-item--left::after {
-  right: calc(-2.15rem + 16px);
-}
-
-.tmb-timeline-item--right::after {
-  left: calc(-2.15rem + 16px);
-}
-
-.tmb-timeline-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1rem;
-  border-radius: 16px;
-  background: rgba(17, 26, 20, 0.48);
-  border: 1px solid rgba(167, 201, 87, 0.25);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.tmb-timeline-item--reverse .tmb-timeline-card {
-  flex-direction: column-reverse;
-}
-
-.tmb-timeline-card:hover {
-  transform: translateY(-3px);
-  background: rgba(17, 26, 20, 0.68);
-  border-color: rgba(167, 201, 87, 0.55);
-}
-
-.tmb-timeline-photo {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 11px;
-  overflow: hidden;
-  border: 1px solid rgba(167, 201, 87, 0.22);
-}
-
-.tmb-timeline-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tmb-timeline-card:hover .tmb-timeline-photo img {
-  transform: scale(1.04);
-}
-
-.tmb-timeline-content {
-  padding: 0.15rem 0.25rem;
-}
-
-.tmb-timeline-step {
-  display: inline-block;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #A7C957;
-  margin-bottom: 0.3rem;
-}
-
-.tmb-timeline-title {
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #F6FAF4;
-  margin: 0 0 0.4rem;
-}
-
-.tmb-timeline-desc {
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  line-height: 1.62;
-  color: #D6E4D2;
-  margin: 0;
-}
-
-/* ==========================================================================
    ABOUT TEAM SHOWCASE (Card 03 — Overlapping Portrait + Dark Bio Card)
    ========================================================================== */
 .team-editorial-duo {
@@ -1272,6 +1004,45 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   background: rgba(214, 158, 54, 0.14);
   color: #FFFFFF;
   outline: none;
+}
+
+.team-overlap-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(247, 250, 245, 0.9);
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.team-overlap-contact-btn .material-symbols-outlined {
+  font-size: 0.92rem;
+  color: #D69E36;
+  transition: transform 0.22s ease;
+}
+
+.team-overlap-contact-btn:hover,
+.team-overlap-contact-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #D69E36;
+  background: rgba(214, 158, 54, 0.14);
+  color: #FFFFFF;
+  outline: none;
+}
+
+.team-overlap-contact-btn:hover .material-symbols-outlined {
+  transform: translateX(2px);
 }
 
 /* Call to action & button styles */
@@ -1506,43 +1277,6 @@ html[data-theme="dark"] .btn-outline-light:hover {
     width: 92%;
     align-self: center;
     padding: 1.35rem 1.25rem;
-  }
-
-  .tmb-mv-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .tmb-timeline::before {
-    top: 0;
-    left: 15px;
-    transform: none;
-  }
-
-  .tmb-timeline {
-    gap: 1.25rem;
-  }
-
-  .tmb-timeline-item {
-    width: calc(100% - 2.6rem);
-    align-self: flex-end;
-    margin-top: 0;
-  }
-
-  .tmb-timeline-item--left .tmb-timeline-dot,
-  .tmb-timeline-item--right .tmb-timeline-dot {
-    left: calc(-2.6rem + 15px - 15px);
-    right: auto;
-    width: 30px;
-    height: 30px;
-  }
-
-  .tmb-timeline-item--left::after,
-  .tmb-timeline-item--right::after {
-    left: calc(-2.6rem + 30px);
-    right: auto;
-    width: calc(2.6rem - 30px);
   }
 }
 
