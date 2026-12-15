@@ -1164,6 +1164,21 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   filter: grayscale(100%) contrast(1.06);
 }
 
+.team-overlap-media--bharat {
+  background: #FFFFFF;
+  aspect-ratio: 4 / 5;
+  max-width: 215px;
+  padding: 4px;
+  border: 1px solid rgba(46, 93, 58, 0.14);
+}
+
+.team-overlap-media--bharat img {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: none;
+  border-radius: 10px;
+}
+
 .team-overlap-panel {
   position: relative;
   z-index: 2;
