@@ -1162,12 +1162,6 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   object-fit: cover;
   object-position: center top;
   filter: grayscale(100%) contrast(1.06);
-  transition: filter 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-overlap-card:hover .team-overlap-media img {
-  filter: grayscale(0%) contrast(1.02);
-  transform: scale(1.03);
 }
 
 .team-overlap-panel {
