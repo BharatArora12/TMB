@@ -5630,6 +5630,8 @@ html[data-theme="dark"] .impact-stat-name {
   letter-spacing: -0.04em;
   color: var(--color-primary);
   font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 html[data-theme="dark"] .impact-stat-number {

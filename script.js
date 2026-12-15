@@ -1688,23 +1688,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const treeLeavesLayer = document.getElementById('treeLeavesLayer');
   const impactMainCounterWrap = document.getElementById('impactMainCounterWrap');
 
-  // Parse counters configuration
+  // Parse counters configuration with per-range easing so small & large numbers finish together smoothly
   const counterItems = impactCounters.map((el) => {
     const start = Number(el.dataset.countStart) || 0;
     const target = Number(el.dataset.countUp) || 0;
     const suffix = el.dataset.countSuffix || '';
     const compact = el.dataset.countFormat === 'compact';
-    return { el, start, target, suffix, compact };
+    const stepCount = compact
+      ? Math.max(1, Math.round((target - start) / 1000))
+      : Math.max(1, target - start);
+    const easePower = stepCount <= 15 ? 1.15 : (stepCount <= 40 ? 1.3 : (stepCount <= 120 ? 1.6 : 1.85));
+    return { el, start, target, suffix, compact, easePower };
   });
 
   // Value formatting function
-  const formatCounterValue = (value, compact, suffix) => {
+  const formatCounterValue = (value, compact, suffix, useFloor = false) => {
     let formatted = '';
     if (compact) {
-      const thousands = Math.round(value / 1000);
+      const thousands = useFloor ? Math.floor(value / 1000) : Math.round(value / 1000);
       formatted = thousands >= 1 ? `${thousands}k` : '0';
     } else {
-      formatted = Math.round(value).toLocaleString();
+      const num = useFloor ? Math.floor(value) : Math.round(value);
+      formatted = num.toLocaleString();
     }
     return `${formatted}${suffix}`;
   };
@@ -1800,13 +1805,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!cycleStartTime) cycleStartTime = now;
     const elapsed = now - cycleStartTime;
 
+    const rawT = Math.min(1, Math.max(0, elapsed / COUNT_DURATION));
     let progress = 0;
     let isPeak = false;
 
     if (elapsed < COUNT_DURATION) {
       // Natural smooth deceleration as leaves sprout and numbers rise
-      const t = elapsed / COUNT_DURATION;
-      progress = 1 - Math.pow(1 - t, 1.85);
+      progress = 1 - Math.pow(1 - rawT, 1.85);
     } else {
       // Reached original numbers - keep full bloom and don't reset
       progress = 1.0;
@@ -1814,14 +1819,15 @@ document.addEventListener('DOMContentLoaded', () => {
       hasCompletedOnce = true;
     }
 
-    // 1. Update Numbers (synchronized with leaf growth)
-    counterItems.forEach(({ el, start, target, suffix, compact }) => {
+    // 1. Update Numbers (synchronized timeline, paced per numeric range)
+    counterItems.forEach(({ el, start, target, suffix, compact, easePower }) => {
       if (isPeak) {
         el.textContent = formatCounterValue(target, compact, suffix);
         el.classList.add('is-peak');
       } else {
-        const currentVal = Math.min(target, Math.round(start + (target - start) * progress));
-        el.textContent = formatCounterValue(currentVal, compact, suffix);
+        const itemProgress = 1 - Math.pow(1 - rawT, easePower);
+        const currentVal = Math.min(target, start + (target - start) * itemProgress);
+        el.textContent = formatCounterValue(currentVal, compact, suffix, true);
         el.classList.remove('is-peak');
       }
     });
