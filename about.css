@@ -639,21 +639,15 @@ html[data-theme="dark"] .story-card {
 .tmb-mv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  gap: 1.5rem;
   margin-bottom: 1.05rem;
 }
 
 .tmb-mv-card {
-  background: var(--story-mini-surface, rgba(17, 26, 20, 0.42));
-  border: 1px solid var(--story-border, rgba(167, 201, 87, 0.3));
-  border-left: 3px solid var(--story-accent, #A7C957);
-  border-radius: 14px;
-  padding: 0.85rem 1.05rem;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.tmb-mv-card:hover {
-  background: var(--story-mini-hover, rgba(17, 26, 20, 0.68));
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 
 .tmb-mv-label {
