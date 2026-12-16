@@ -1141,7 +1141,8 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   flex-direction: column;
   gap: 1.3rem;
   margin-bottom: 1.25rem;
-  max-width: 780px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .team-overlap-card {
