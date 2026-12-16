@@ -1176,6 +1176,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   gap: 1.15rem;
 }
 
+.team-overlap-card--nikhil {
+  flex-direction: row-reverse;
+}
+
 .team-overlap-media--bharat {
   flex: 0 0 38%;
   max-width: 265px;
@@ -1556,7 +1560,8 @@ html[data-theme="dark"] .btn-outline-light:hover {
     margin-bottom: 1.5rem;
   }
 
-  .team-overlap-card {
+  .team-overlap-card,
+  .team-overlap-card--nikhil {
     flex-direction: column;
     align-items: stretch;
   }
