@@ -714,39 +714,42 @@ html[data-theme="dark"] .story-card {
 
 .tmb-timeline-grid {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  padding: 0.65rem 0 0.25rem;
 }
 
 .tmb-timeline-grid::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 3%;
-  right: 3%;
-  height: 2px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, rgba(167, 201, 87, 0.25), #A7C957 50%, rgba(167, 201, 87, 0.25));
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(167, 201, 87, 0.25), #A7C957 50%, rgba(167, 201, 87, 0.25));
   pointer-events: none;
 }
 
 .tmb-timeline-step {
   position: relative;
   display: grid;
-  grid-template-rows: 1fr auto 1fr;
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) 144px minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: center;
 }
 
 .tmb-timeline-marker {
-  grid-row: 2;
+  grid-column: 2;
+  grid-row: 1;
   position: relative;
   z-index: 2;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.15rem 0;
+  gap: 0.36rem;
+  padding: 0.2rem 0;
 }
 
 .tmb-timeline-dot {
@@ -775,11 +778,13 @@ html[data-theme="dark"] .story-card {
   white-space: nowrap;
 }
 
-/* Odd steps: Image above center timeline, content below */
+/* Odd steps: Image left of center timeline, content right */
 .tmb-timeline-thumb {
+  grid-column: 1;
   grid-row: 1;
-  align-self: end;
+  justify-self: end;
   width: 100%;
+  max-width: 265px;
   aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
@@ -797,26 +802,29 @@ html[data-theme="dark"] .story-card {
 }
 
 .tmb-timeline-info {
-  grid-row: 3;
-  align-self: start;
-  padding: 0.35rem 0.15rem 0.15rem;
-  height: 100%;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
+  padding: 0.15rem 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
-/* Even steps (alternate): Content above center timeline, image below */
+/* Even steps (alternate): Content left of center timeline, image right */
 .tmb-timeline-step:nth-child(even) .tmb-timeline-info {
+  grid-column: 1;
   grid-row: 1;
-  align-self: end;
-  padding: 0.15rem 0.15rem 0.35rem;
-  justify-content: flex-end;
+  justify-self: end;
+  text-align: right;
+  padding: 0.15rem 0;
 }
 
 .tmb-timeline-step:nth-child(even) .tmb-timeline-thumb {
-  grid-row: 3;
-  align-self: start;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
 }
 
 .tmb-timeline-step:hover .tmb-timeline-thumb {
@@ -846,9 +854,12 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Layering hierarchy: subsequent cards overlap previous ones */
+/* Layering hierarchy: Card 01 scrolls cleanly through vertical timeline; Cards 02-03 stack */
 .story-card:nth-child(1) {
+  position: relative;
+  top: auto;
   z-index: 10;
+  margin-bottom: 4rem;
 }
 
 .story-card:nth-child(2) {
@@ -1596,34 +1607,47 @@ html[data-theme="dark"] .btn-outline-light:hover {
   }
 
   .tmb-timeline-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    padding: 0.25rem 0 0 1.65rem;
+    gap: 1.25rem;
   }
 
   .tmb-timeline-grid::before {
-    display: none;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    transform: none;
   }
 
   .tmb-timeline-step {
-    grid-template-rows: auto;
-    gap: 0.4rem;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
     align-items: stretch;
   }
 
   .tmb-timeline-marker {
+    grid-column: 1;
     grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-left: -1.65rem;
+    padding: 0;
   }
 
   .tmb-timeline-thumb,
   .tmb-timeline-step:nth-child(even) .tmb-timeline-thumb {
+    grid-column: 1;
     grid-row: 2;
-    align-self: stretch;
+    justify-self: stretch;
+    max-width: 100%;
   }
 
   .tmb-timeline-info,
   .tmb-timeline-step:nth-child(even) .tmb-timeline-info {
+    grid-column: 1;
     grid-row: 3;
-    align-self: stretch;
+    justify-self: stretch;
+    text-align: left;
+    padding: 0;
   }
 }
 
@@ -1778,7 +1802,7 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
 .blog-page-hero-title {
   margin: 0;
-  color: #a09e99;
+  color: #98d054;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Manrope', sans-serif;
   font-size: clamp(0.9rem, 1.4vw, 1.8rem);
   font-weight: 800;
