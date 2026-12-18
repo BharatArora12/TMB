@@ -1252,6 +1252,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   margin: 0 0 0.9rem;
 }
 
+.team-overlap-bio--regular {
+  font-style: normal;
+}
+
 .team-overlap-bio-group .team-overlap-bio {
   margin-bottom: 0.48rem;
 }
