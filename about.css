@@ -2335,7 +2335,7 @@ html[data-theme="dark"] .btn-outline-light:hover {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .main-about-herosection {
     aspect-ratio: auto;
     min-height: clamp(300px, 88vw, 430px);
@@ -2359,9 +2359,17 @@ html[data-theme="dark"] .btn-outline-light:hover {
     object-fit: cover;
   }
 
-  /* Remove the black gradient overlay on the left side in mobile view */
+  /* Black shade gradient from bottom to top in mobile & tablet view */
   .about-video-hero-media-container::after {
-    display: none !important;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 36%;
+    background: linear-gradient(to top,
+        #000 0%,
+        rgba(0, 0, 0, 0.88) 22%,
+        rgba(0, 0, 0, 0.58) 54%,
+        rgba(0, 0, 0, 0.2) 82%,
+        transparent 100%);
   }
 
   .about-video-hero-content {
