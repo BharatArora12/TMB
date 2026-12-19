@@ -548,6 +548,18 @@ html[data-theme="dark"] .story-card {
 }
 
 .story-card:nth-child(2) {
+  --story-surface: #E3EFE0;
+  --story-overlay: rgba(227, 239, 224, 0.94);
+  --story-heading: #1F4128;
+  --story-body: #324C37;
+  --story-accent: #2E5D3A;
+  --story-border: #C3D6BF;
+  --story-pill: rgba(255, 255, 255, 0.78);
+  --story-mini-surface: rgba(255, 255, 255, 0.66);
+  --story-mini-hover: rgba(255, 255, 255, 0.88);
+}
+
+.story-card:nth-child(3) {
   --story-surface: #B7CBB0;
   --story-overlay: rgba(183, 203, 176, 0.94);
   --story-heading: #23472C;
@@ -557,18 +569,6 @@ html[data-theme="dark"] .story-card {
   --story-pill: rgba(238, 244, 235, 0.72);
   --story-mini-surface: rgba(238, 244, 235, 0.58);
   --story-mini-hover: rgba(238, 244, 235, 0.82);
-}
-
-.story-card:nth-child(3) {
-  --story-surface: #EEF4EB;
-  --story-overlay: rgba(238, 244, 235, 0.94);
-  --story-heading: #2E5D3A;
-  --story-body: #526B55;
-  --story-accent: #2E5D3A;
-  --story-border: #D5E2D0;
-  --story-pill: #DCE9D7;
-  --story-mini-surface: rgba(255, 255, 255, 0.62);
-  --story-mini-hover: #E3EDE0;
 }
 
 .story-card:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
