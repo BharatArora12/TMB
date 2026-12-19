@@ -1078,7 +1078,7 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Layering hierarchy: Card 01 scrolls to its bottom then pins at bottom so Card 02 overlaps it; Cards 02-03 stack */
+/* Layering hierarchy: Cards 01 & 02 scroll to bottom then pin so the next card overlaps them; Card 03 crowns top */
 .story-card:nth-child(1) {
   position: sticky;
   top: auto;
@@ -1088,12 +1088,249 @@ html[data-theme="dark"] .story-card {
 }
 
 .story-card:nth-child(2) {
+  position: sticky;
+  top: auto;
+  bottom: 40px;
   z-index: 20;
+  margin-bottom: 12vh;
 }
 
 .story-card:nth-child(3) {
   z-index: 30;
   margin-bottom: 0;
+}
+
+/* ==========================================================================
+   CARD 02: ABOUT FOUNDER (NIDHI SATIJA — HOMEPAGE-ALIGNED TYPOGRAPHY)
+   ========================================================================== */
+#section-founder {
+  padding: clamp(1.85rem, 3vw, 2.9rem) clamp(1.85rem, 3.4vw, 3.4rem);
+}
+
+#section-founder .card-pill {
+  margin-bottom: 0.9rem;
+}
+
+#section-founder .card-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-align: left;
+  margin-bottom: 0.45rem;
+}
+
+.founder-hero-header {
+  text-align: left;
+  margin-bottom: 1.85rem;
+}
+
+.founder-role-line {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  text-align: left;
+  margin: 0 0 0.55rem;
+}
+
+.founder-tagline-subhead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+  margin: 0 0 1.25rem;
+}
+
+#section-founder .founder-intro-block {
+  margin-bottom: 0;
+  padding-left: 1.35rem;
+  max-width: 78ch;
+}
+
+#section-founder .founder-intro-block .card-story-paragraph {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  text-align: left;
+}
+
+.founder-section {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--story-border, #9EB598);
+  text-align: left;
+}
+
+.founder-section-head {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.founder-section-kicker {
+  display: inline-block;
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  text-align: left;
+  margin-bottom: 0.35rem;
+}
+
+.founder-section-subheading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+  margin: 0;
+  max-width: 68ch;
+}
+
+.founder-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.founder-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.founder-stand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.founder-panel {
+  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
+  border: 1px solid var(--story-border, #9EB598);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.founder-panel--featured {
+  border-left: 3px solid var(--story-accent, #2E5D3A);
+}
+
+.founder-panel--wide {
+  margin-top: 1.5rem;
+}
+
+.founder-panel-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+  margin: 0 0 0.15rem;
+}
+
+.founder-panel-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+  margin: 0;
+}
+
+.founder-panel-text {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--story-body, #344D38);
+  text-align: left;
+  margin: 0;
+}
+
+.founder-list-label {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  text-align: left;
+  margin: 0.35rem 0 0.1rem;
+}
+
+.founder-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.56;
+  color: var(--story-body, #344D38);
+  text-align: left;
+}
+
+.founder-list--columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+  row-gap: 0.4rem;
+}
+
+.founder-panel-note {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+  margin: 0.35rem 0 0;
+}
+
+.founder-quote-note {
+  margin: 0.55rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--story-accent, #2E5D3A);
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--story-heading, #23472C);
+  text-align: left;
+}
+
+.founder-placeholder-note {
+  margin: 0.35rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px dashed var(--story-border, #9EB598);
+  background: rgba(255, 255, 255, 0.28);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--story-accent, #2E5D3A);
+  text-align: left;
 }
 
 /* Depth-of-Field Dimming Effect (Controlled by about.js) */
@@ -1698,6 +1935,10 @@ html[data-theme="dark"] .btn-outline-light:hover {
     grid-template-columns: 1fr;
   }
 
+  .founder-stand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .team-overlap-media {
     flex: 0 0 36%;
   }
@@ -1835,8 +2076,21 @@ html[data-theme="dark"] .btn-outline-light:hover {
     padding: 1.5rem 1.25rem;
   }
 
-  #section-tmb {
+  #section-tmb,
+  #section-founder {
     padding: 1.65rem 1.25rem;
+  }
+
+  .founder-profile-grid,
+  .founder-two-col,
+  .founder-stand-grid,
+  .founder-list--columns {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .founder-panel {
+    padding: 1rem 1.05rem;
   }
 
   .tmb-word-pillars,
