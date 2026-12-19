@@ -935,16 +935,36 @@ html[data-theme="dark"] .story-card {
   color: #F6F4EC;
 }
 
-/* Why We Started — Layered Manuscript Note from Founder */
+/* Why We Started — Ruled Notebook Page Note from Founder */
 .tmb-founder-note {
   position: relative;
-  padding: 1.6rem 1.85rem;
-  margin: 0 8px 2.15rem 0;
+  padding: 1.75rem 2.1rem 1.75rem 4.35rem;
+  margin: 0 10px 2.15rem 0;
   border-radius: 3px;
-  background: #F8F6EF;
-  border: 1px solid #C8C6BC;
-  border-left: 3px solid #9A6B16;
-  box-shadow: 8px 8px 0 -1px #DDE6DB, 8px 8px 0 0 #BCCAB9;
+  background-color: #FCF9F0;
+  background-image:
+    radial-gradient(circle at 18px 28px, #DCE0DE 0, #DCE0DE 5px, #C2C0B4 5.5px, transparent 6.2px);
+  background-size: 100% 56px;
+  background-repeat: repeat-y;
+  border: 1px solid #C8C4B6;
+  border-left: 3px solid #2E5D3A;
+  box-shadow:
+    4px 4px 0 0 #EDE8D7,
+    5px 5px 0 0 #C7C2B1,
+    9px 9px 0 -1px #DDE6DB,
+    9px 9px 0 0 #BCCAB9;
+}
+
+.tmb-founder-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  width: 4px;
+  border-left: 1px solid rgba(168, 88, 50, 0.42);
+  border-right: 1px solid rgba(168, 88, 50, 0.22);
+  pointer-events: none;
 }
 
 .tmb-founder-note::after {
@@ -964,9 +984,9 @@ html[data-theme="dark"] .story-card {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid #DDD9CC;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid rgba(168, 88, 50, 0.32);
 }
 
 .tmb-idea-vignette {
@@ -998,15 +1018,24 @@ html[data-theme="dark"] .story-card {
 .tmb-founder-note-body {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1.1rem;
+  gap: 28px;
+  margin-bottom: 1.35rem;
+  padding-bottom: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(46, 93, 58, 0.15) 27px,
+    rgba(46, 93, 58, 0.15) 28px
+  );
+  background-position: 0 -2px;
 }
 
 .tmb-founder-note-body p {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  line-height: 1.64;
-  color: var(--story-body, #3D4A42);
+  line-height: 28px;
+  color: #2C3931;
   margin: 0;
 }
 
@@ -1015,13 +1044,14 @@ html[data-theme="dark"] .story-card {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding-top: 0.8rem;
+  padding-top: 0.85rem;
   border-top: 3px double #CFCBC0;
 }
 
 .tmb-founder-signature strong {
   font-family: var(--font-serif);
   font-size: 1.15rem;
+  font-style: italic;
   font-weight: 700;
   color: #1B3823;
 }
@@ -2405,9 +2435,15 @@ html[data-theme="dark"] .btn-outline-light:hover {
   }
 
   .tmb-founder-note {
-    padding: 1.2rem 1.05rem;
+    padding: 1.25rem 1.05rem 1.25rem 2.75rem;
     margin-right: 0;
-    box-shadow: none;
+    background-image:
+      radial-gradient(circle at 12px 28px, #DCE0DE 0, #DCE0DE 4px, #C2C0B4 4.5px, transparent 5.2px);
+    box-shadow: 3px 3px 0 0 #EDE8D7, 4px 4px 0 0 #C7C2B1;
+  }
+
+  .tmb-founder-note::before {
+    left: 28px;
   }
 
   .tmb-community-closing {
