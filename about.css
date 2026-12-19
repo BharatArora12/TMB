@@ -656,10 +656,6 @@ html[data-theme="dark"] .story-card {
 
 #section-tmb .card-pill {
   margin-bottom: 0.85rem;
-  border-radius: 2px;
-  background: #F7F5EE;
-  border: 1px solid #C6C5BA;
-  letter-spacing: 0.2em;
 }
 
 #section-tmb .card-headline {
@@ -1171,28 +1167,12 @@ html[data-theme="dark"] .story-card {
 
 /* Closing Community Statement */
 .tmb-community-closing {
-  position: relative;
-  margin-top: 1.85rem;
-  padding: 1.2rem 3rem 1.2rem 1.45rem;
-  background: linear-gradient(90deg, #F7F5EE 0%, #E1EAE0 100%);
-  border: 1px solid #C6CBC4;
-  border-left: 3px solid #9A6B16;
-  border-radius: 3px;
+  margin-top: 1.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--story-border, #D0D5D8);
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-}
-
-.tmb-community-closing::after {
-  content: "";
-  position: absolute;
-  right: 1.25rem;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  background: #9A6B16;
-  transform: translateY(-50%) rotate(45deg);
-  pointer-events: none;
 }
 
 .tmb-community-kicker {
@@ -2316,10 +2296,6 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .tmb-founder-note::before {
     left: 28px;
-  }
-
-  .tmb-community-closing {
-    padding: 1rem 2.25rem 1rem 1.1rem;
   }
 
   .tmb-timeline-head {
