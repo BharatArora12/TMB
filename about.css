@@ -1480,21 +1480,23 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 
 .founder-portrait-frame {
   width: 100%;
-  max-width: 235px;
+  max-width: 245px;
   aspect-ratio: 3 / 4;
   justify-self: end;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #D5E2D0;
-  border: 1px solid #A9BDA6;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .founder-portrait-frame img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 #section-founder .card-headline.founder-name {
