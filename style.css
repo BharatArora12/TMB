@@ -5894,6 +5894,15 @@ html[data-theme="dark"] .testimonial-image-col {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.testimonial-image-col--bharat {
+  background: #C5D2D8;
+}
+
+.testimonial-image-col--bharat img {
+  object-fit: contain;
+  object-position: left bottom;
+}
+
 .testimonial-pair-row:hover .testimonial-image-col img {
   transform: scale(1.04);
 }
@@ -6196,6 +6205,10 @@ html[data-theme="dark"] .testimonial-indicator.is-active {
     width: min(100%, 280px);
     height: 200px;
     border-radius: 1.15rem;
+  }
+
+  .testimonial-image-col--bharat img {
+    object-position: center top;
   }
 
   .testimonial-card-col {
