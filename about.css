@@ -129,7 +129,7 @@
   margin: 0;
   color: #F7F3ED;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Manrope', sans-serif;
-  font-size: clamp(2.25rem, 3.65vw, 4.35rem);
+  font-size: clamp(2.5rem, 4.1vw, 4.85rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.94;
@@ -2398,7 +2398,7 @@ html[data-theme="dark"] .btn-outline-light:hover {
   .about-video-hero-content h1 {
     max-width: 100%;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Manrope', sans-serif !important;
-    font-size: clamp(2.3rem, 8.8vw, 3.15rem);
+    font-size: clamp(2.55rem, 9.6vw, 3.65rem);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.02;
