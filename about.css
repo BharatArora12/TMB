@@ -1078,251 +1078,7 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* ==========================================================================
-   CARD 02: ABOUT FOUNDER (Profile, Education, Recognition, Seva & Values)
-   ========================================================================== */
-#section-founder {
-  padding: clamp(1.75rem, 2.8vw, 2.75rem) clamp(1.75rem, 3.2vw, 3.25rem);
-}
-
-#section-founder .card-pill {
-  margin-bottom: 0.75rem;
-}
-
-.founder-hero-header {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.4rem;
-  border-bottom: 1px solid var(--story-border);
-}
-
-#section-founder .founder-name {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.4vw, 2.85rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: var(--story-heading);
-  margin: 0 0 0.4rem;
-}
-
-.founder-roles {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--story-accent);
-  margin: 0 0 0.65rem;
-}
-
-.founder-tagline {
-  font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 1.85vw, 1.5rem);
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--story-heading);
-  margin: 0 0 1rem;
-}
-
-.founder-intro-block {
-  margin-bottom: 0;
-  max-width: 78ch;
-}
-
-#section-founder .founder-intro-block .card-story-paragraph {
-  font-size: 0.96rem;
-  line-height: 1.66;
-}
-
-.founder-section {
-  margin-bottom: 1.65rem;
-}
-
-.founder-section--last {
-  margin-bottom: 0;
-}
-
-.founder-sec-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  margin-bottom: 0.9rem;
-}
-
-.founder-sec-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  min-width: 2.1rem;
-  height: 2.1rem;
-  padding: 0 0.45rem;
-  border-radius: 8px;
-  background: var(--story-pill);
-  border: 1px solid var(--story-border);
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--story-accent);
-  margin-top: 0.1rem;
-}
-
-.founder-sec-titles {
-  min-width: 0;
-}
-
-.founder-sec-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2vw, 1.68rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.01em;
-  color: var(--story-heading);
-  margin: 0 0 0.25rem;
-  text-align: left;
-}
-
-.founder-sec-sub {
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--story-accent);
-  margin: 0;
-  text-align: left;
-}
-
-.founder-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
-}
-
-.founder-split-sections {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.65rem;
-}
-
-.founder-split-sections .founder-section--card {
-  margin-bottom: 0;
-}
-
-.founder-subcard,
-.founder-section--card,
-.founder-value-item {
-  background: var(--story-mini-surface);
-  border: 1px solid var(--story-border);
-  border-radius: 16px;
-  padding: 1.1rem 1.25rem;
-}
-
-.founder-subcard--wide {
-  padding: 1.25rem 1.4rem;
-}
-
-.founder-subcard-title {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.22;
-  color: var(--story-heading);
-  margin: 0 0 0.35rem;
-  text-align: left;
-}
-
-.founder-subcard-text,
-.founder-body-text,
-.founder-body-note {
-  font-family: var(--font-sans);
-  font-size: 0.87rem;
-  line-height: 1.6;
-  color: var(--story-body);
-  margin: 0;
-}
-
-.founder-body-text + .founder-body-text,
-.founder-body-text + .founder-list,
-.founder-list + .founder-body-note {
-  margin-top: 0.55rem;
-}
-
-.founder-body-note {
-  font-weight: 600;
-  color: var(--story-heading);
-}
-
-.founder-list-label {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--story-accent);
-  margin: 0.85rem 0 0.45rem;
-}
-
-.founder-list {
-  margin: 0;
-  padding-left: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.founder-list--cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem 1.25rem;
-}
-
-.founder-list li {
-  font-family: var(--font-sans);
-  font-size: 0.87rem;
-  line-height: 1.54;
-  color: var(--story-body);
-}
-
-.founder-list li::marker {
-  color: var(--story-accent);
-}
-
-.founder-reflection {
-  margin: 0.95rem 0 0;
-  padding: 0.75rem 1rem;
-  border-left: 3px solid var(--story-accent);
-  background: rgba(255, 255, 255, 0.36);
-  border-radius: 0 10px 10px 0;
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--story-heading);
-}
-
-.founder-placeholder-note {
-  margin: 0.75rem 0 0;
-  padding: 0.65rem 0.9rem;
-  border-radius: 10px;
-  border: 1px dashed var(--story-border);
-  background: rgba(255, 255, 255, 0.28);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-style: italic;
-  color: var(--story-accent);
-}
-
-.founder-values-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-/* Layering hierarchy: Cards 01 & 02 scroll to bottom then pin so the next card overlaps them; Card 03 stacks on top */
+/* Layering hierarchy: Card 01 scrolls to its bottom then pins at bottom so Card 02 overlaps it; Cards 02-03 stack */
 .story-card:nth-child(1) {
   position: sticky;
   top: auto;
@@ -1588,6 +1344,216 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   color: var(--color-text-muted);
   font-weight: 400;
   transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   CARD 02: ABOUT FOUNDER (Nidhi Satija — Aligned with Home Typography)
+   ========================================================================== */
+#section-founder {
+  padding: clamp(1.75rem, 2.8vw, 2.75rem) clamp(1.75rem, 3.2vw, 3.25rem);
+}
+
+#section-founder .card-pill {
+  margin-bottom: 0.8rem;
+}
+
+.founder-hero-head {
+  margin-bottom: 1.75rem;
+}
+
+#section-founder .card-headline.founder-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  margin-bottom: 0.45rem;
+}
+
+.founder-roles {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  margin: 0 0 0.5rem;
+}
+
+.founder-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--story-heading, #23472C);
+  margin: 0 0 1.15rem;
+}
+
+.founder-intro-quote {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.founder-intro-quote .card-story-paragraph {
+  font-size: 0.96rem;
+  line-height: 1.66;
+}
+
+.founder-section {
+  padding-top: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-top: 1px solid var(--story-border, #9EB598);
+}
+
+.founder-section:last-child {
+  margin-bottom: 0;
+}
+
+.founder-section--panel {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--story-border, #9EB598);
+  border-radius: 16px;
+  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
+}
+
+.founder-dual-sections {
+  padding-top: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-top: 1px solid var(--story-border, #9EB598);
+}
+
+.founder-dual-sections .founder-section {
+  margin-bottom: 0;
+}
+
+.founder-section-head {
+  margin-bottom: 0.85rem;
+}
+
+.founder-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.05vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--story-heading, #23472C);
+  margin: 0 0 0.25rem;
+}
+
+.founder-section-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--story-body, #344D38);
+  margin: 0;
+}
+
+.founder-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.founder-card,
+.founder-value-item {
+  padding: 1.05rem 1.2rem;
+  border-radius: 14px;
+  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
+  border: 1px solid var(--story-border, #9EB598);
+}
+
+.founder-item-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.4vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--story-heading, #23472C);
+  margin: 0 0 0.35rem;
+}
+
+.founder-item-text {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--story-body, #344D38);
+  margin: 0 0 0.5rem;
+}
+
+.founder-item-text:last-child {
+  margin-bottom: 0;
+}
+
+.founder-item-note {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--story-heading, #23472C);
+  margin: 0.6rem 0 0;
+}
+
+.founder-list-label {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--story-accent, #2E5D3A);
+  margin: 0.65rem 0 0.45rem;
+}
+
+.founder-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--story-body, #344D38);
+}
+
+.founder-list--columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.founder-reflection {
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--story-accent, #2E5D3A);
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 0 10px 10px 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--story-heading, #23472C);
+}
+
+.founder-placeholder-note {
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px dashed var(--story-accent, #2E5D3A);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--story-accent, #2E5D3A);
+}
+
+.founder-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
 /* ==========================================================================
@@ -2083,21 +2049,23 @@ html[data-theme="dark"] .btn-outline-light:hover {
     padding: 1.5rem 1.25rem;
   }
 
-  #section-tmb,
+  #section-tmb {
+    padding: 1.65rem 1.25rem;
+  }
+
   #section-founder {
     padding: 1.65rem 1.25rem;
   }
 
   .founder-grid-2,
-  .founder-split-sections,
-  .founder-list--cols,
+  .founder-list--columns,
   .founder-values-grid {
     grid-template-columns: 1fr;
-    gap: 0.8rem;
+    gap: 0.85rem;
   }
 
-  .founder-sec-head {
-    gap: 0.65rem;
+  .founder-section--panel {
+    padding: 1.05rem 1rem;
   }
 
   .tmb-word-pillars,
