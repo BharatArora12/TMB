@@ -146,6 +146,31 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ----------------------------------------------------------------------------
+  // 2b. TALL-CARD STICKY TOP OFFSET (--card-sticky-top)
+  // ----------------------------------------------------------------------------
+  // Tall cards (> 100vh) must scroll cleanly to their bottom before pinning,
+  // then hold in place so the next card slides smoothly over them.
+  const updateCardStickyOffsets = () => {
+    const isMobile = window.innerWidth <= 820;
+    const baseTop = isMobile ? 130 : 110;
+    const bottomClearance = isMobile ? 24 : 40;
+
+    cards.forEach((card) => {
+      const stickyTop = Math.min(baseTop, window.innerHeight - bottomClearance - card.offsetHeight);
+      card.style.setProperty('--card-sticky-top', `${Math.round(stickyTop)}px`);
+    });
+  };
+
+  updateCardStickyOffsets();
+  window.addEventListener('resize', updateCardStickyOffsets, { passive: true });
+  window.addEventListener('load', updateCardStickyOffsets, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    const cardResizeObserver = new ResizeObserver(updateCardStickyOffsets);
+    cards.forEach((card) => cardResizeObserver.observe(card));
+  }
+
+  // ----------------------------------------------------------------------------
   // 3. EVENT LISTENERS FOR SCROLL & RESIZE
   // ----------------------------------------------------------------------------
   // Using { passive: true } ensures the browser compositor thread handles scrolling

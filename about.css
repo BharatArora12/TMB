@@ -506,7 +506,7 @@ html[data-theme="dark"] .rail-item-underline {
 /* Base Chapter Card */
 .story-card {
   position: sticky;
-  top: 110px;
+  top: var(--card-sticky-top, 110px);
   min-height: calc(100vh - 140px);
   min-width: 0;
   margin-bottom: 45vh;
@@ -1078,21 +1078,15 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Layering hierarchy: Card 01 scrolls to its bottom then pins at bottom so Card 02 overlaps it; Cards 02-03 stack */
+/* Layering hierarchy: Cards scroll to their bottom then pin via --card-sticky-top so the next card overlaps cleanly */
 .story-card:nth-child(1) {
-  position: sticky;
-  top: auto;
-  bottom: 40px;
   z-index: 10;
-  margin-bottom: 12vh;
+  margin-bottom: 16vh;
 }
 
 .story-card:nth-child(2) {
-  position: sticky;
-  top: auto;
-  bottom: 40px;
   z-index: 20;
-  margin-bottom: 12vh;
+  margin-bottom: 16vh;
 }
 
 .story-card:nth-child(3) {
@@ -1976,7 +1970,7 @@ html[data-theme="dark"] .btn-outline-light:hover {
   }
 
   .story-card {
-    top: 130px;
+    top: var(--card-sticky-top, 130px);
     min-height: auto;
     padding: 2.25rem 1.5rem;
     margin-bottom: 30vh;
