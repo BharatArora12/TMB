@@ -1078,7 +1078,251 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Layering hierarchy: Cards 01 & 02 scroll to bottom then pin so the next card overlaps them; Card 03 crowns top */
+/* ==========================================================================
+   CARD 02: ABOUT FOUNDER (Profile, Education, Recognition, Seva & Values)
+   ========================================================================== */
+#section-founder {
+  padding: clamp(1.75rem, 2.8vw, 2.75rem) clamp(1.75rem, 3.2vw, 3.25rem);
+}
+
+#section-founder .card-pill {
+  margin-bottom: 0.75rem;
+}
+
+.founder-hero-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--story-border);
+}
+
+#section-founder .founder-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--story-heading);
+  margin: 0 0 0.4rem;
+}
+
+.founder-roles {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--story-accent);
+  margin: 0 0 0.65rem;
+}
+
+.founder-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.85vw, 1.5rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--story-heading);
+  margin: 0 0 1rem;
+}
+
+.founder-intro-block {
+  margin-bottom: 0;
+  max-width: 78ch;
+}
+
+#section-founder .founder-intro-block .card-story-paragraph {
+  font-size: 0.96rem;
+  line-height: 1.66;
+}
+
+.founder-section {
+  margin-bottom: 1.65rem;
+}
+
+.founder-section--last {
+  margin-bottom: 0;
+}
+
+.founder-sec-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.founder-sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.45rem;
+  border-radius: 8px;
+  background: var(--story-pill);
+  border: 1px solid var(--story-border);
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--story-accent);
+  margin-top: 0.1rem;
+}
+
+.founder-sec-titles {
+  min-width: 0;
+}
+
+.founder-sec-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.68rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--story-heading);
+  margin: 0 0 0.25rem;
+  text-align: left;
+}
+
+.founder-sec-sub {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--story-accent);
+  margin: 0;
+  text-align: left;
+}
+
+.founder-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.founder-split-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.65rem;
+}
+
+.founder-split-sections .founder-section--card {
+  margin-bottom: 0;
+}
+
+.founder-subcard,
+.founder-section--card,
+.founder-value-item {
+  background: var(--story-mini-surface);
+  border: 1px solid var(--story-border);
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+}
+
+.founder-subcard--wide {
+  padding: 1.25rem 1.4rem;
+}
+
+.founder-subcard-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--story-heading);
+  margin: 0 0 0.35rem;
+  text-align: left;
+}
+
+.founder-subcard-text,
+.founder-body-text,
+.founder-body-note {
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--story-body);
+  margin: 0;
+}
+
+.founder-body-text + .founder-body-text,
+.founder-body-text + .founder-list,
+.founder-list + .founder-body-note {
+  margin-top: 0.55rem;
+}
+
+.founder-body-note {
+  font-weight: 600;
+  color: var(--story-heading);
+}
+
+.founder-list-label {
+  font-family: 'Inter', var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--story-accent);
+  margin: 0.85rem 0 0.45rem;
+}
+
+.founder-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.founder-list--cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.25rem;
+}
+
+.founder-list li {
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--story-body);
+}
+
+.founder-list li::marker {
+  color: var(--story-accent);
+}
+
+.founder-reflection {
+  margin: 0.95rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--story-accent);
+  background: rgba(255, 255, 255, 0.36);
+  border-radius: 0 10px 10px 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--story-heading);
+}
+
+.founder-placeholder-note {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px dashed var(--story-border);
+  background: rgba(255, 255, 255, 0.28);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--story-accent);
+}
+
+.founder-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* Layering hierarchy: Cards 01 & 02 scroll to bottom then pin so the next card overlaps them; Card 03 stacks on top */
 .story-card:nth-child(1) {
   position: sticky;
   top: auto;
@@ -1098,239 +1342,6 @@ html[data-theme="dark"] .story-card {
 .story-card:nth-child(3) {
   z-index: 30;
   margin-bottom: 0;
-}
-
-/* ==========================================================================
-   CARD 02: ABOUT FOUNDER (NIDHI SATIJA — HOMEPAGE-ALIGNED TYPOGRAPHY)
-   ========================================================================== */
-#section-founder {
-  padding: clamp(1.85rem, 3vw, 2.9rem) clamp(1.85rem, 3.4vw, 3.4rem);
-}
-
-#section-founder .card-pill {
-  margin-bottom: 0.9rem;
-}
-
-#section-founder .card-headline {
-  font-family: var(--font-serif);
-  font-size: clamp(2.125rem, 4.2vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  text-align: left;
-  margin-bottom: 0.45rem;
-}
-
-.founder-hero-header {
-  text-align: left;
-  margin-bottom: 1.85rem;
-}
-
-.founder-role-line {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--story-accent, #2E5D3A);
-  text-align: left;
-  margin: 0 0 0.55rem;
-}
-
-.founder-tagline-subhead {
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.01em;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-  margin: 0 0 1.25rem;
-}
-
-#section-founder .founder-intro-block {
-  margin-bottom: 0;
-  padding-left: 1.35rem;
-  max-width: 78ch;
-}
-
-#section-founder .founder-intro-block .card-story-paragraph {
-  font-size: 0.98rem;
-  line-height: 1.72;
-  text-align: left;
-}
-
-.founder-section {
-  padding-top: 1.5rem;
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--story-border, #9EB598);
-  text-align: left;
-}
-
-.founder-section-head {
-  margin-bottom: 1rem;
-  text-align: left;
-}
-
-.founder-section-kicker {
-  display: inline-block;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--story-accent, #2E5D3A);
-  text-align: left;
-  margin-bottom: 0.35rem;
-}
-
-.founder-section-subheading {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-  margin: 0;
-  max-width: 68ch;
-}
-
-.founder-profile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.founder-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.founder-stand-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.founder-panel {
-  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
-  border: 1px solid var(--story-border, #9EB598);
-  border-radius: 14px;
-  padding: 1.2rem 1.3rem;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.founder-panel--featured {
-  border-left: 3px solid var(--story-accent, #2E5D3A);
-}
-
-.founder-panel--wide {
-  margin-top: 1.5rem;
-}
-
-.founder-panel-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-  margin: 0 0 0.15rem;
-}
-
-.founder-panel-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.24;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-  margin: 0;
-}
-
-.founder-panel-text {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.62;
-  color: var(--story-body, #344D38);
-  text-align: left;
-  margin: 0;
-}
-
-.founder-list-label {
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--story-accent, #2E5D3A);
-  text-align: left;
-  margin: 0.35rem 0 0.1rem;
-}
-
-.founder-list {
-  margin: 0;
-  padding-left: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.38rem;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.56;
-  color: var(--story-body, #344D38);
-  text-align: left;
-}
-
-.founder-list--columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.75rem;
-  row-gap: 0.4rem;
-}
-
-.founder-panel-note {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.42;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-  margin: 0.35rem 0 0;
-}
-
-.founder-quote-note {
-  margin: 0.55rem 0 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--story-accent, #2E5D3A);
-  font-family: var(--font-serif);
-  font-size: 1.14rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--story-heading, #23472C);
-  text-align: left;
-}
-
-.founder-placeholder-note {
-  margin: 0.35rem 0 0;
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  border: 1px dashed var(--story-border, #9EB598);
-  background: rgba(255, 255, 255, 0.28);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--story-accent, #2E5D3A);
-  text-align: left;
 }
 
 /* Depth-of-Field Dimming Effect (Controlled by about.js) */
@@ -1935,10 +1946,6 @@ html[data-theme="dark"] .btn-outline-light:hover {
     grid-template-columns: 1fr;
   }
 
-  .founder-stand-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .team-overlap-media {
     flex: 0 0 36%;
   }
@@ -2081,16 +2088,16 @@ html[data-theme="dark"] .btn-outline-light:hover {
     padding: 1.65rem 1.25rem;
   }
 
-  .founder-profile-grid,
-  .founder-two-col,
-  .founder-stand-grid,
-  .founder-list--columns {
+  .founder-grid-2,
+  .founder-split-sections,
+  .founder-list--cols,
+  .founder-values-grid {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
-  .founder-panel {
-    padding: 1rem 1.05rem;
+  .founder-sec-head {
+    gap: 0.65rem;
   }
 
   .tmb-word-pillars,
