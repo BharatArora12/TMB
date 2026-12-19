@@ -1052,6 +1052,54 @@ html[data-theme="dark"] .story-card {
   box-shadow: 0 0 0 3px #A85832;
 }
 
+/* Present-state blinking indicator on the 2026 milestone circle */
+.tmb-timeline-step:nth-child(3) .tmb-timeline-dot {
+  background: #A85832;
+  animation: tmbPresentDotBlink 1.8s ease-in-out infinite;
+}
+
+.tmb-timeline-step:nth-child(3) .tmb-timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #A85832;
+  animation: tmbPresentRingPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tmbPresentDotBlink {
+  0%,
+  100% {
+    background-color: #A85832;
+    box-shadow: 0 0 0 3px #A85832;
+  }
+
+  50% {
+    background-color: #F8F6EF;
+    box-shadow: 0 0 0 3px rgba(168, 88, 50, 0.45);
+  }
+}
+
+@keyframes tmbPresentRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmb-timeline-step:nth-child(3) .tmb-timeline-dot,
+  .tmb-timeline-step:nth-child(3) .tmb-timeline-dot::after {
+    animation: none;
+  }
+}
+
 .tmb-timeline-era {
   font-family: 'Inter', var(--font-sans);
   font-size: 0.6rem;
