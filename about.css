@@ -759,75 +759,102 @@ html[data-theme="dark"] .story-card {
   font-weight: 800;
 }
 
-/* Asymmetric 12-Column Editorial Grid: Tagline, Vision, Mission, Pledge */
+/* Botanical Roots-to-Canopy Spread: Mission & Pledge (Roots) | Botanical Art | Tagline & Vision (Canopy) */
 .tmb-ethos-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem;
-  padding: 0;
+  grid-template-columns: minmax(0, 1fr) 156px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1.25rem 0;
   margin-bottom: 2rem;
-  border: none;
+  border-top: 1px solid #C9CEC8;
+  border-bottom: 1px solid #C9CEC8;
+}
+
+.tmb-ethos-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tmb-ethos-botanical {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0;
+}
+
+.tmb-ethos-botanical svg {
+  width: 100%;
+  max-width: 152px;
+  height: auto;
+  display: block;
 }
 
 .tmb-ethos-item {
   position: relative;
-  padding: 1.2rem 1.35rem;
+  padding: 1.18rem 1.3rem;
   border-radius: 3px;
-  transition: border-color 0.28s ease, background-color 0.28s ease;
+  transition: border-color 0.28s ease;
 }
 
-/* 01: Tagline — Wide Ivory Lead */
-.tmb-ethos-item:nth-child(1) {
-  grid-column: 1 / 8;
+/* Terracotta Roots Side: Mission (01) & Pledge (02) */
+.tmb-ethos-item--mission {
   background: #F8F6EF;
-  border: 1px solid #D2CDC0;
-  border-top: 2px solid #9A6B16;
+  border: 1px solid #D4C8BA;
+  border-left: 3px solid #A85832;
 }
 
-.tmb-ethos-item:nth-child(1)::after {
+.tmb-ethos-item--mission::after {
   content: "01";
   position: absolute;
-  top: 0.9rem;
-  right: 1.1rem;
+  top: 0.85rem;
+  right: 1rem;
   font-family: 'Inter', var(--font-sans);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #9A6B16;
+  color: #A85832;
 }
 
-/* 02: Vision — Soft Sage Companion */
-.tmb-ethos-item:nth-child(2) {
-  grid-column: 8 / 13;
-  background: #E0E9DE;
-  border: 1px solid #BCCAB9;
-  border-left: 3px solid #2E5D3A;
+.tmb-ethos-item--pledge {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(168, 88, 50, 0.03) 0,
+      rgba(168, 88, 50, 0.03) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    #F4F1EA;
+  border: 1px solid #CFC6BA;
+  border-right: 3px solid #A85832;
 }
 
-.tmb-ethos-item:nth-child(2)::after {
+.tmb-ethos-item--pledge::after {
   content: "02";
   position: absolute;
-  top: 0.9rem;
-  right: 1.1rem;
+  top: 0.85rem;
+  right: 1rem;
   font-family: 'Inter', var(--font-sans);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #2E5D3A;
+  color: #A85832;
 }
 
-/* 03: Mission — Deep Forest Feature */
-.tmb-ethos-item:nth-child(3) {
-  grid-column: 1 / 6;
+/* Forest Canopy Side: Tagline (03) & Vision (04) */
+.tmb-ethos-item--tagline {
   background: #1B3823;
   border: 1px solid #2E5D3A;
+  border-bottom: 3px solid #9A6B16;
 }
 
-.tmb-ethos-item:nth-child(3)::after {
+.tmb-ethos-item--tagline::after {
   content: "03";
   position: absolute;
-  top: 0.9rem;
-  right: 1.1rem;
+  top: 0.85rem;
+  right: 1rem;
   font-family: 'Inter', var(--font-sans);
   font-size: 0.64rem;
   font-weight: 700;
@@ -835,32 +862,22 @@ html[data-theme="dark"] .story-card {
   color: #D4AD5A;
 }
 
-/* 04: Pledge — Layered Ivory-Stone Plaque */
-.tmb-ethos-item:nth-child(4) {
-  grid-column: 6 / 13;
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(154, 107, 22, 0.03) 0,
-      rgba(154, 107, 22, 0.03) 1px,
-      transparent 1px,
-      transparent 10px
-    ),
-    #F4F2EA;
-  border: 1px solid #CCCAC0;
-  border-right: 3px solid #9A6B16;
+.tmb-ethos-item--vision {
+  background: #E0E9DE;
+  border: 1px solid #BCCAB9;
+  border-left: 3px solid #1B3823;
 }
 
-.tmb-ethos-item:nth-child(4)::after {
+.tmb-ethos-item--vision::after {
   content: "04";
   position: absolute;
-  top: 0.9rem;
-  right: 1.1rem;
+  top: 0.85rem;
+  right: 1rem;
   font-family: 'Inter', var(--font-sans);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #9A6B16;
+  color: #1B3823;
 }
 
 .tmb-ethos-item:hover {
@@ -876,15 +893,24 @@ html[data-theme="dark"] .story-card {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #9A6B16;
+  color: #A85832;
   margin-bottom: 0.45rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(154, 107, 22, 0.24);
+  border-bottom: 1px solid rgba(168, 88, 50, 0.22);
+}
+
+.tmb-ethos-col--canopy .tmb-ethos-label {
+  color: #1B3823;
+  border-bottom-color: rgba(27, 56, 35, 0.2);
 }
 
 .tmb-ethos-label .material-symbols-outlined {
   font-size: 1rem;
   color: var(--story-accent, #2E5D3A);
+}
+
+.tmb-ethos-col--roots .tmb-ethos-label .material-symbols-outlined {
+  color: #A85832;
 }
 
 .tmb-ethos-text {
@@ -896,16 +922,16 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-.tmb-ethos-item:nth-child(3) .tmb-ethos-label {
+.tmb-ethos-item--tagline .tmb-ethos-label {
   color: #D4AD5A;
   border-bottom-color: rgba(212, 173, 90, 0.28);
 }
 
-.tmb-ethos-item:nth-child(3) .tmb-ethos-label .material-symbols-outlined {
+.tmb-ethos-item--tagline .tmb-ethos-label .material-symbols-outlined {
   color: #A7C957;
 }
 
-.tmb-ethos-item:nth-child(3) .tmb-ethos-text {
+.tmb-ethos-item--tagline .tmb-ethos-text {
   color: #F6F4EC;
 }
 
@@ -934,9 +960,19 @@ html[data-theme="dark"] .story-card {
 }
 
 .tmb-founder-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 0.9rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid #DDD9CC;
+}
+
+.tmb-idea-vignette {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .tmb-founder-note-kicker {
@@ -1065,11 +1101,10 @@ html[data-theme="dark"] .story-card {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 3px;
+  width: 5px;
   transform: translateX(-50%);
-  border-left: 1px solid #2E5D3A;
-  border-right: 1px solid rgba(154, 107, 22, 0.45);
-  background: transparent;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1B3823 0%, #365740 50%, #1B3823 100%);
   pointer-events: none;
 }
 
@@ -1097,13 +1132,12 @@ html[data-theme="dark"] .story-card {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
-  width: 11px;
-  height: 11px;
-  border-radius: 2px;
-  transform: rotate(45deg);
-  background: #9A6B16;
-  border: 2px solid #ECEEEF;
-  box-shadow: 0 0 0 2px #2E5D3A;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F8F6EF;
+  border: 3px solid #1B3823;
+  box-shadow: 0 0 0 3px #A85832;
 }
 
 .tmb-timeline-era {
@@ -1175,7 +1209,7 @@ html[data-theme="dark"] .story-card {
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.25;
-  color: #9A6B16;
+  color: #A85832;
   margin: 0 0 0.3rem;
 }
 
@@ -1526,18 +1560,53 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 /* ==========================================================================
-   CARD 02: ABOUT FOUNDER (Nidhi Satija — Aligned with Home Typography)
+   CARD 02: ABOUT FOUNDER (Editorial Zine Seal, Sculptural Numerals & Tactile Grids)
    ========================================================================== */
 #section-founder {
-  padding: clamp(1.75rem, 2.8vw, 2.75rem) clamp(1.75rem, 3.2vw, 3.25rem);
+  padding: clamp(1.85rem, 2.9vw, 2.9rem) clamp(1.85rem, 3.3vw, 3.35rem);
+}
+
+#section-founder .card-bg-overlay {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(168, 88, 50, 0.08) 0%, transparent 44%),
+    radial-gradient(rgba(31, 65, 40, 0.055) 1px, transparent 1px),
+    linear-gradient(var(--story-overlay), var(--story-overlay));
+  background-size: auto, 22px 22px, auto;
 }
 
 #section-founder .card-pill {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
+  border-radius: 2px;
+  background: #F8F6EF;
+  border: 1px solid #C5C7BA;
 }
 
 .founder-hero-head {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.85rem;
+}
+
+.founder-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.founder-hero-titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.founder-seal-wrap {
+  flex-shrink: 0;
+  margin-top: -0.35rem;
+}
+
+.founder-seal-stamp {
+  width: 94px;
+  height: 94px;
+  display: block;
 }
 
 #section-founder .card-headline.founder-name {
@@ -1555,7 +1624,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--story-accent, #2E5D3A);
+  color: #A85832;
   margin: 0 0 0.5rem;
 }
 
@@ -1565,13 +1634,17 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-style: italic;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--story-heading, #23472C);
-  margin: 0 0 1.15rem;
+  color: var(--story-heading, #1F4128);
+  margin: 0;
 }
 
 .founder-intro-quote {
   margin-bottom: 0;
-  padding-left: 1.25rem;
+  padding: 1.05rem 1.35rem;
+  background: #F8F6EF;
+  border: 1px solid #C8CEBE;
+  border-left: 4px solid #1F4128;
+  border-radius: 3px;
 }
 
 .founder-intro-quote .card-story-paragraph {
@@ -1580,9 +1653,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 .founder-section {
-  padding-top: 1.4rem;
-  margin-bottom: 1.4rem;
-  border-top: 1px solid var(--story-border, #9EB598);
+  position: relative;
+  padding-top: 1.45rem;
+  margin-bottom: 1.55rem;
+  border-top: 1px solid #B9CAB5;
 }
 
 .founder-section:last-child {
@@ -1590,16 +1664,33 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 .founder-section--panel {
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--story-border, #9EB598);
-  border-radius: 16px;
-  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
+  padding: 1.3rem 1.4rem;
+  border: 1px solid #C2CFC0;
+  border-top: 3px solid #A85832;
+  border-radius: 3px;
+  background: #F8F6EF;
+}
+
+/* Highlight 03. National Recognition in Deep Forest Green (Editorial Feature) */
+.founder-section--panel[aria-labelledby="founder-national-heading"] {
+  background: #1B3823;
+  border-color: #2E5D3A;
+  border-top-color: #C59B43;
+}
+
+.founder-section--panel[aria-labelledby="founder-national-heading"] .founder-section-title,
+.founder-section--panel[aria-labelledby="founder-national-heading"] .founder-item-title {
+  color: #F6F4EC;
+}
+
+.founder-section--panel[aria-labelledby="founder-national-heading"] .founder-item-text {
+  color: #D7E2D4;
 }
 
 .founder-dual-sections {
-  padding-top: 1.4rem;
-  margin-bottom: 1.4rem;
-  border-top: 1px solid var(--story-border, #9EB598);
+  padding-top: 1.45rem;
+  margin-bottom: 1.55rem;
+  border-top: 1px solid #B9CAB5;
 }
 
 .founder-dual-sections .founder-section {
@@ -1607,7 +1698,19 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 .founder-section-head {
-  margin-bottom: 0.85rem;
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+}
+
+.founder-section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, #A85832, #2E5D3A);
 }
 
 .founder-section-title {
@@ -1616,7 +1719,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-weight: 700;
   line-height: 1.14;
   letter-spacing: -0.015em;
-  color: var(--story-heading, #23472C);
+  color: var(--story-heading, #1F4128);
   margin: 0 0 0.25rem;
 }
 
@@ -1625,7 +1728,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.55;
-  color: var(--story-body, #344D38);
+  color: var(--story-body, #324C37);
   margin: 0;
 }
 
@@ -1637,10 +1740,24 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 
 .founder-card,
 .founder-value-item {
-  padding: 1.05rem 1.2rem;
-  border-radius: 14px;
-  background: var(--story-mini-surface, rgba(238, 244, 235, 0.58));
-  border: 1px solid var(--story-border, #9EB598);
+  position: relative;
+  padding: 1.1rem 1.25rem;
+  border-radius: 3px;
+  background: #F8F6EF;
+  border: 1px solid #C6CFC2;
+  border-left: 3px solid #2E5D3A;
+  transition: border-color 0.25s ease;
+}
+
+.founder-card:nth-child(even),
+.founder-value-item:nth-child(even) {
+  background: rgba(255, 255, 255, 0.72);
+  border-left-color: #A85832;
+}
+
+.founder-card:hover,
+.founder-value-item:hover {
+  border-color: #9A6B16;
 }
 
 .founder-item-title {
@@ -1649,7 +1766,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: var(--story-heading, #23472C);
+  color: var(--story-heading, #1F4128);
   margin: 0 0 0.35rem;
 }
 
@@ -1657,7 +1774,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-family: var(--font-sans);
   font-size: 0.88rem;
   line-height: 1.6;
-  color: var(--story-body, #344D38);
+  color: var(--story-body, #324C37);
   margin: 0 0 0.5rem;
 }
 
@@ -1671,8 +1788,10 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-style: italic;
   font-weight: 600;
   line-height: 1.42;
-  color: var(--story-heading, #23472C);
-  margin: 0.6rem 0 0;
+  color: #A85832;
+  margin: 0.65rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #C7CFC2;
 }
 
 .founder-list-label {
@@ -1681,7 +1800,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--story-accent, #2E5D3A);
+  color: #A85832;
   margin: 0.65rem 0 0.45rem;
 }
 
@@ -1694,56 +1813,68 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-family: var(--font-sans);
   font-size: 0.88rem;
   line-height: 1.55;
-  color: var(--story-body, #344D38);
+  color: var(--story-body, #324C37);
 }
 
 .founder-list--columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.4rem 1.25rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
 }
 
 .founder-reflection {
   margin: 0;
-  padding: 0.85rem 1.1rem;
-  border-left: 3px solid var(--story-accent, #2E5D3A);
-  background: rgba(255, 255, 255, 0.32);
-  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.2rem;
+  border-left: 3px solid #A85832;
+  background: #DCE7D9;
+  border-radius: 2px;
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-style: italic;
   font-weight: 600;
   line-height: 1.48;
-  color: var(--story-heading, #23472C);
+  color: var(--story-heading, #1F4128);
 }
 
 .founder-placeholder-note {
-  margin: 0.55rem 0 0;
+  margin: 0.6rem 0 0;
   padding: 0.55rem 0.8rem;
-  border-radius: 8px;
-  border: 1px dashed var(--story-accent, #2E5D3A);
+  border-radius: 2px;
+  border: 1px dashed #A85832;
+  background: rgba(168, 88, 50, 0.05);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--story-accent, #2E5D3A);
+  color: #A85832;
 }
 
 .founder-values-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 /* ==========================================================================
-   ABOUT TEAM SHOWCASE (Card 03 — Overlapping Portrait + Dark Bio Card)
+   ABOUT TEAM SHOWCASE (Card 03 — Tactile Zine Framing + Editorial Bios)
    ========================================================================== */
 #section-team {
-  padding: clamp(1.35rem, 2.2vw, 2rem) clamp(1.75rem, 3vw, 2.85rem);
+  padding: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.85rem, 3.1vw, 3rem);
+}
+
+#section-team .card-bg-overlay {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(212, 173, 90, 0.14) 0%, transparent 45%),
+    radial-gradient(rgba(27, 56, 35, 0.06) 1px, transparent 1px),
+    linear-gradient(var(--story-overlay), var(--story-overlay));
+  background-size: auto, 22px 22px, auto;
 }
 
 #section-team .card-pill {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
+  border-radius: 2px;
+  background: #F8F6EF;
+  border: 1px solid #9EB598;
 }
 
 #section-team .card-metric-row {
@@ -1755,12 +1886,25 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
 }
 
 .team-editorial-duo {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
+  gap: 1.5rem;
   margin-bottom: 1.25rem;
   width: 100%;
   max-width: 100%;
+}
+
+.team-editorial-duo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  border-left: 2px dashed rgba(35, 71, 44, 0.28);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .team-overlap-card {
@@ -1827,14 +1971,26 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   flex: 1;
   min-width: 0;
   margin-left: -52px;
-  padding: clamp(1.05rem, 1.8vw, 1.45rem) clamp(1.2rem, 2vw, 1.7rem);
-  border-radius: 16px;
+  padding: clamp(1.1rem, 1.9vw, 1.5rem) clamp(1.25rem, 2.1vw, 1.75rem);
+  border-radius: 4px;
   background: #0F1912;
-  border: 1px solid rgba(167, 201, 87, 0.18);
-  box-shadow: 0 20px 44px rgba(10, 18, 12, 0.28), 0 4px 14px rgba(10, 18, 12, 0.15);
+  border: 1px solid rgba(212, 173, 90, 0.25);
+  border-left: 3px solid #A85832;
+  box-shadow: 6px 6px 0 0 rgba(27, 56, 35, 0.22);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    box-shadow 0.35s ease;
+    border-color 0.3s ease;
+}
+
+.team-overlap-panel::after {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  right: 0.95rem;
+  width: 12px;
+  height: 12px;
+  border-top: 1.5px solid rgba(212, 173, 90, 0.55);
+  border-right: 1.5px solid rgba(212, 173, 90, 0.55);
+  pointer-events: none;
 }
 
 .team-overlap-card--bharat .team-overlap-panel {
@@ -2254,14 +2410,38 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .tmb-ethos-grid {
     grid-template-columns: 1fr;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
-  .tmb-ethos-item:nth-child(1),
-  .tmb-ethos-item:nth-child(2),
-  .tmb-ethos-item:nth-child(3),
-  .tmb-ethos-item:nth-child(4) {
-    grid-column: 1 / -1;
+  .tmb-ethos-botanical svg {
+    max-width: 112px;
+  }
+
+  .tmb-founder-note-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tmb-idea-vignette {
+    width: 78px;
+  }
+
+  .founder-hero-top {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .founder-seal-wrap {
+    margin-top: 0;
+  }
+
+  .founder-seal-stamp {
+    width: 74px;
+    height: 74px;
+  }
+
+  .team-editorial-duo::before {
+    display: none;
   }
 
   .tmb-founder-note {
