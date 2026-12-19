@@ -967,32 +967,10 @@ html[data-theme="dark"] .story-card {
   pointer-events: none;
 }
 
-.tmb-founder-note::after {
-  content: "";
-  position: absolute;
-  top: 0.9rem;
-  right: 1rem;
-  width: 14px;
-  height: 14px;
-  border-top: 1.5px solid #9A6B16;
-  border-right: 1.5px solid #9A6B16;
-  pointer-events: none;
-}
-
 .tmb-founder-note-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   margin-bottom: 1.15rem;
   padding-bottom: 0.7rem;
   border-bottom: 2px solid rgba(168, 88, 50, 0.32);
-}
-
-.tmb-idea-vignette {
-  width: 96px;
-  height: auto;
-  flex-shrink: 0;
 }
 
 .tmb-founder-note-kicker {
@@ -2397,15 +2375,6 @@ html[data-theme="dark"] .btn-outline-light:hover {
 
   .tmb-ethos-botanical svg {
     max-width: 112px;
-  }
-
-  .tmb-founder-note-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .tmb-idea-vignette {
-    width: 78px;
   }
 
   .founder-hero-top {
