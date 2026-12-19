@@ -741,41 +741,22 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Central Highlighted Editorial Statement */
+/* Simple Highlighted Editorial Statement */
 .tmb-identity-note {
-  position: relative;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.55;
   color: var(--story-heading, #1F2D24);
-  background: #F6F3EB;
-  padding: 1.05rem 3.25rem 1.05rem 1.5rem;
-  border-top: 1px solid #C2BA9F;
-  border-bottom: 1px solid #C2BA9F;
-  border-left: 4px solid #1B3823;
-  box-shadow: inset 5px 0 0 #F6F3EB, inset 6px 0 0 #9A6B16;
+  padding-left: 1rem;
+  border-left: 3px solid var(--story-accent, #2E5D3A);
   margin: 0;
 }
 
-.tmb-identity-note::after {
-  content: "";
-  position: absolute;
-  right: 1.25rem;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid #9A6B16;
-  transform: translateY(-50%) rotate(45deg);
-  pointer-events: none;
-}
-
 .tmb-identity-note span {
-  color: #1B3823;
+  color: var(--story-accent, #2E5D3A);
   letter-spacing: 0.06em;
   font-weight: 800;
-  border-bottom: 2px solid #9A6B16;
-  padding-bottom: 1px;
 }
 
 /* Asymmetric 12-Column Editorial Grid: Tagline, Vision, Mission, Pledge */
@@ -2281,10 +2262,6 @@ html[data-theme="dark"] .btn-outline-light:hover {
   .tmb-ethos-item:nth-child(3),
   .tmb-ethos-item:nth-child(4) {
     grid-column: 1 / -1;
-  }
-
-  .tmb-identity-note {
-    padding: 0.95rem 2.25rem 0.95rem 1.15rem;
   }
 
   .tmb-founder-note {
