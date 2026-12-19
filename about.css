@@ -759,13 +759,13 @@ html[data-theme="dark"] .story-card {
   font-weight: 800;
 }
 
-/* Botanical Roots-to-Canopy Spread: Mission & Pledge (Roots) | Botanical Art | Tagline & Vision (Canopy) */
+/* Unboxed Botanical Roots-to-Canopy Spread: Mission & Pledge (Roots) | Botanical Art | Tagline & Vision (Canopy) */
 .tmb-ethos-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 156px minmax(0, 1fr);
-  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: center;
-  padding: 1.25rem 0;
+  padding: 1.5rem 0;
   margin-bottom: 2rem;
   border-top: 1px solid #C9CEC8;
   border-bottom: 1px solid #C9CEC8;
@@ -774,7 +774,7 @@ html[data-theme="dark"] .story-card {
 .tmb-ethos-col {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.45rem;
 }
 
 .tmb-ethos-botanical {
@@ -786,102 +786,26 @@ html[data-theme="dark"] .story-card {
 
 .tmb-ethos-botanical svg {
   width: 100%;
-  max-width: 152px;
+  max-width: 162px;
   height: auto;
   display: block;
 }
 
 .tmb-ethos-item {
   position: relative;
-  padding: 1.18rem 1.3rem;
-  border-radius: 3px;
-  transition: border-color 0.28s ease;
+  padding: 0.35rem 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
-/* Terracotta Roots Side: Mission (01) & Pledge (02) */
-.tmb-ethos-item--mission {
-  background: #F8F6EF;
-  border: 1px solid #D4C8BA;
-  border-left: 3px solid #A85832;
+.tmb-ethos-col .tmb-ethos-item + .tmb-ethos-item {
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(46, 93, 58, 0.16);
 }
 
-.tmb-ethos-item--mission::after {
-  content: "01";
-  position: absolute;
-  top: 0.85rem;
-  right: 1rem;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #A85832;
-}
-
-.tmb-ethos-item--pledge {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(168, 88, 50, 0.03) 0,
-      rgba(168, 88, 50, 0.03) 1px,
-      transparent 1px,
-      transparent 10px
-    ),
-    #F4F1EA;
-  border: 1px solid #CFC6BA;
-  border-right: 3px solid #A85832;
-}
-
-.tmb-ethos-item--pledge::after {
-  content: "02";
-  position: absolute;
-  top: 0.85rem;
-  right: 1rem;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #A85832;
-}
-
-/* Forest Canopy Side: Tagline (03) & Vision (04) */
-.tmb-ethos-item--tagline {
-  background: #1B3823;
-  border: 1px solid #2E5D3A;
-  border-bottom: 3px solid #9A6B16;
-}
-
-.tmb-ethos-item--tagline::after {
-  content: "03";
-  position: absolute;
-  top: 0.85rem;
-  right: 1rem;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #D4AD5A;
-}
-
-.tmb-ethos-item--vision {
-  background: #E0E9DE;
-  border: 1px solid #BCCAB9;
-  border-left: 3px solid #1B3823;
-}
-
-.tmb-ethos-item--vision::after {
-  content: "04";
-  position: absolute;
-  top: 0.85rem;
-  right: 1rem;
-  font-family: 'Inter', var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #1B3823;
-}
-
-.tmb-ethos-item:hover {
-  border-color: #9A6B16;
+.tmb-ethos-col--canopy .tmb-ethos-item {
+  text-align: left;
 }
 
 .tmb-ethos-label {
@@ -894,14 +818,11 @@ html[data-theme="dark"] .story-card {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #A85832;
-  margin-bottom: 0.45rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(168, 88, 50, 0.22);
+  margin-bottom: 0.4rem;
 }
 
 .tmb-ethos-col--canopy .tmb-ethos-label {
   color: #1B3823;
-  border-bottom-color: rgba(27, 56, 35, 0.2);
 }
 
 .tmb-ethos-label .material-symbols-outlined {
@@ -920,19 +841,6 @@ html[data-theme="dark"] .story-card {
   line-height: 1.35;
   color: var(--story-heading, #1F2D24);
   margin: 0;
-}
-
-.tmb-ethos-item--tagline .tmb-ethos-label {
-  color: #D4AD5A;
-  border-bottom-color: rgba(212, 173, 90, 0.28);
-}
-
-.tmb-ethos-item--tagline .tmb-ethos-label .material-symbols-outlined {
-  color: #A7C957;
-}
-
-.tmb-ethos-item--tagline .tmb-ethos-text {
-  color: #F6F4EC;
 }
 
 /* Why We Started — Ruled Notebook Page Note from Founder */
