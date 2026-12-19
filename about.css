@@ -1710,6 +1710,13 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   margin: 0 0 0.25rem;
 }
 
+.founder-sec-num {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.9em;
+  letter-spacing: 0.01em;
+}
+
 .founder-section-subtitle {
   font-family: var(--font-sans);
   font-size: 0.92rem;
@@ -1755,6 +1762,7 @@ html[data-theme="dark"] .pillar-mini-header .material-symbols-outlined {
   font-family: var(--font-serif);
   font-size: clamp(1.12rem, 1.4vw, 1.28rem);
   font-weight: 700;
+  font-variant-numeric: lining-nums;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--story-heading, #1F4128);
