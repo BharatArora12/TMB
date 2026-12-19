@@ -173,12 +173,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const isMobile = window.innerWidth <= 820;
       const stickyThreshold = isMobile ? 140 : 120;
-
-      // Calculate absolute document offset:
-      // Current scroll offset + relative card distance from viewport top - sticky margin
-      const cardRect = targetCard.getBoundingClientRect();
       const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const targetScrollY = currentScrollY + cardRect.top - stickyThreshold;
+
+      // Calculate natural (un-stuck) document top inside .about-cards-stream
+      // so clicking a lower/pinned card (including bottom-sticky Card 01) scrolls cleanly to its start.
+      let targetScrollY;
+      if (cardsStream) {
+        let naturalTop = cardsStream.getBoundingClientRect().top + currentScrollY;
+        for (let i = 0; i < index; i += 1) {
+          const prevCard = cards[i];
+          const prevStyles = window.getComputedStyle(prevCard);
+          naturalTop += prevCard.offsetHeight + (parseFloat(prevStyles.marginBottom) || 0);
+        }
+        targetScrollY = naturalTop - stickyThreshold;
+      } else {
+        const cardRect = targetCard.getBoundingClientRect();
+        targetScrollY = currentScrollY + cardRect.top - stickyThreshold;
+      }
 
       window.scrollTo({
         top: Math.max(0, targetScrollY),

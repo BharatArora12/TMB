@@ -1078,12 +1078,13 @@ html[data-theme="dark"] .story-card {
   margin: 0;
 }
 
-/* Layering hierarchy: Card 01 scrolls cleanly through vertical timeline; Cards 02-03 stack */
+/* Layering hierarchy: Card 01 scrolls to its bottom then pins at bottom so Card 02 overlaps it; Cards 02-03 stack */
 .story-card:nth-child(1) {
-  position: relative;
+  position: sticky;
   top: auto;
+  bottom: 40px;
   z-index: 10;
-  margin-bottom: 4rem;
+  margin-bottom: 12vh;
 }
 
 .story-card:nth-child(2) {
